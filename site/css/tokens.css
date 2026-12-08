@@ -60,6 +60,15 @@
   --orbit-opacity: 0.45;
   --orbit-line-width: 1;
   --orbit-year: 60s;      /* one turn of the third ring; the others scale from it */
+  /* Scroll journey on the home page: --p runs 0 to 1 as you scroll (set by js/orbit.js).
+     The system starts close on the sun and pulls back while turning. Other pages sit at 1. */
+  --p: 1;
+  --orbit-zoom-from: 2.4;
+  --orbit-zoom-to: 1;
+  --orbit-spin: -220deg;
+  --orbit-ease: 600ms;
+  --orbit-focus-opacity: 1;
+  --stop-min-height: 90vh;
 }
 
 /* Colour: Solarized Dark, follows the device. */

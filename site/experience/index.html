@@ -14,17 +14,23 @@
 </head>
 <body>
   <svg class="orrery" viewBox="-400 -330 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <g transform="scale(1 0.42)">
-      <path class="orrery__grid" d="M-900 0 H900 M-450 -780 L450 780 M450 -780 L-450 780"/>
-      <circle class="orrery__ring" r="60"/><circle class="orrery__ring" r="100"/><circle class="orrery__ring" r="145"/>
-      <circle class="orrery__ring" r="195"/><circle class="orrery__ring" r="270"/><circle class="orrery__ring" r="350"/>
-      <circle class="orrery__sun" r="11"/>
-      <g transform="rotate(200)"><g class="orrery__orbit orrery__orbit--1"><circle class="orrery__planet" cx="60" r="3"/></g></g>
-      <g transform="rotate(320)"><g class="orrery__orbit orrery__orbit--2"><circle class="orrery__planet" cx="100" r="4.5"/></g></g>
-      <g transform="rotate(40)"><g class="orrery__orbit orrery__orbit--3"><circle class="orrery__planet" cx="145" r="5"/></g></g>
-      <g transform="rotate(110)"><g class="orrery__orbit orrery__orbit--4"><circle class="orrery__planet orrery__planet--accent" cx="195" r="4"/></g></g>
-      <g transform="rotate(250)"><g class="orrery__orbit orrery__orbit--5"><circle class="orrery__planet" cx="270" r="9"/></g></g>
-      <g transform="rotate(160)"><g class="orrery__orbit orrery__orbit--6"><circle class="orrery__planet" cx="350" r="7"/><ellipse class="orrery__ring-band" cx="350" rx="14" ry="5"/></g></g>
+    <g class="orrery__zoom">
+      <g transform="scale(1 0.42)">
+        <g class="orrery__spin">
+          <path class="orrery__grid" d="M-900 0 H900 M-450 -780 L450 780 M450 -780 L-450 780"/>
+        </g>
+        <circle class="orrery__ring orrery__ring--about" r="60"/><circle class="orrery__ring orrery__ring--experience" r="100"/><circle class="orrery__ring orrery__ring--projects" r="145"/>
+        <circle class="orrery__ring orrery__ring--contact" r="195"/><circle class="orrery__ring" r="270"/><circle class="orrery__ring" r="350"/>
+        <circle class="orrery__sun" r="11"/>
+        <g class="orrery__spin">
+          <g transform="rotate(200)"><g class="orrery__orbit orrery__orbit--1"><circle class="orrery__planet orrery__planet--about" cx="60" r="3"/></g></g>
+          <g transform="rotate(320)"><g class="orrery__orbit orrery__orbit--2"><circle class="orrery__planet orrery__planet--experience" cx="100" r="4.5"/></g></g>
+          <g transform="rotate(40)"><g class="orrery__orbit orrery__orbit--3"><circle class="orrery__planet orrery__planet--projects" cx="145" r="5"/></g></g>
+          <g transform="rotate(110)"><g class="orrery__orbit orrery__orbit--4"><circle class="orrery__planet orrery__planet--contact orrery__planet--accent" cx="195" r="4"/></g></g>
+          <g transform="rotate(250)"><g class="orrery__orbit orrery__orbit--5"><circle class="orrery__planet" cx="270" r="9"/></g></g>
+          <g transform="rotate(160)"><g class="orrery__orbit orrery__orbit--6"><circle class="orrery__planet" cx="350" r="7"/><ellipse class="orrery__ring-band" cx="350" rx="14" ry="5"/></g></g>
+        </g>
+      </g>
     </g>
   </svg>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,10 +39,10 @@
       <a class="site-header__name" href="/"><svg class="logo" viewBox="95 90 300 300" aria-hidden="true" focusable="false"><path class="logo__a" d="M250.5 106 L382 385 L337 385 L310 337 L190 337 L163 385 L119 385 Z M250 203 L294 296 L206 296 Z"/><circle class="logo__dot" cx="361" cy="127" r="21"/></svg>Andrew Michael</a>
       <nav class="nav" aria-label="Main">
         <ul>
-          <li><a href="/">About</a></li>
-          <li><a href="/projects/">Projects</a></li>
-          <li><a href="/experience/" aria-current="page">Experience</a></li>
-          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/#about" data-stop-link="about">About</a></li>
+          <li><a href="/#experience" data-stop-link="experience" aria-current="page">Experience</a></li>
+          <li><a href="/#projects" data-stop-link="projects">Projects</a></li>
+          <li><a href="/#contact" data-stop-link="contact">Contact</a></li>
         </ul>
       </nav>
     </div>

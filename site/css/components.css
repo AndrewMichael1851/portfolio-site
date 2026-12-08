@@ -1,5 +1,5 @@
 /* Base styles and the component set. Every value comes from tokens.css.
-   Components: .orrery, .logo, .skip-link, .site-header, .nav, .page, .stack, .eyebrow, .hero, .line-art, .section,
+   Components: .orrery, .logo, .stop, .roles, .skip-link, .site-header, .nav, .page, .stack, .eyebrow, .hero, .line-art, .section,
    .card, .card-grid, .button, .tag-list/.tag, .timeline, .facts, .contact-list, .site-footer, .placeholder.
    Add to this list rather than writing one-off styles. */
 
@@ -47,7 +47,28 @@ img { max-width: 100%; height: auto; display: block; }
 .orrery__orbit--5 { animation-duration: calc(var(--orbit-year) * 4); }
 .orrery__orbit--6 { animation-duration: calc(var(--orbit-year) * 7); }
 @keyframes orbit { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .orrery__orbit { animation: none; } }
+
+/* Scroll journey: zoom out from the sun and turn the system as --p goes from 0 to 1. */
+.orrery__zoom { transform-box: view-box; transform-origin: 0 0; transform: scale(calc(var(--orbit-zoom-from) + (var(--orbit-zoom-to) - var(--orbit-zoom-from)) * var(--p))); }
+.orrery__spin { transform-box: view-box; transform-origin: 0 0; transform: rotate(calc(var(--orbit-spin) * var(--p))); }
+
+/* Each stop lights up its own orbit and planet. */
+.orrery__ring, .orrery__planet { transition: stroke var(--orbit-ease), fill var(--orbit-ease), stroke-width var(--orbit-ease); }
+body[data-stop] .orrery__planet--accent { fill: var(--orbit-planet); }
+body[data-stop="about"] .orrery__ring--about,
+body[data-stop="experience"] .orrery__ring--experience,
+body[data-stop="projects"] .orrery__ring--projects,
+body[data-stop="contact"] .orrery__ring--contact { stroke: var(--line-art-accent); stroke-width: var(--focus-width); }
+body[data-stop="about"] .orrery__planet--about,
+body[data-stop="experience"] .orrery__planet--experience,
+body[data-stop="projects"] .orrery__planet--projects,
+body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .orrery__orbit { animation: none; }
+  .orrery__zoom, .orrery__spin { transform: none; }
+  .orrery__ring, .orrery__planet { transition: none; }
+}
 
 /* Skip link */
 .skip-link { position: absolute; left: var(--s3); top: calc(-1 * var(--s6)); background: var(--accent); color: var(--accent-text); padding: var(--s2) var(--s3); border-radius: var(--r-control); }
@@ -59,7 +80,7 @@ img { max-width: 100%; height: auto; display: block; }
 .nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
 .nav a { color: var(--text-muted); text-decoration: none; font-size: var(--fs-sm); letter-spacing: var(--tracking-title); text-transform: uppercase; }
 .nav a:hover { color: var(--text); text-decoration: underline; }
-.nav a[aria-current="page"] { color: var(--text); text-decoration: underline; }
+.nav a[aria-current] { color: var(--text); text-decoration: underline; }
 
 /* Logo: the "A." mark, redrawn from Andrew's original. The dot is the orbit accent. */
 .logo { width: var(--logo-size); height: var(--logo-size); flex: none; }
@@ -120,6 +141,17 @@ img { max-width: 100%; height: auto; display: block; }
 /* Contact list */
 .contact-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s3); }
 .contact-list a { font-size: var(--fs-lg); }
+
+/* Stops: the home page's sections, one per orbit. */
+.stop { min-height: var(--stop-min-height); display: flex; flex-direction: column; justify-content: center; gap: var(--s4); padding: var(--s6) 0; scroll-margin-top: var(--s5); }
+.stop > p, .stop > ul { max-width: var(--measure); }
+.stop__marker { display: inline-flex; align-items: center; gap: var(--s2); }
+.stop__marker::before { content: ""; width: var(--s2); height: var(--s2); border-radius: 50%; background: var(--line-art-accent); }
+
+/* Roles: a compact experience list */
+.roles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s3); max-width: var(--measure); }
+.roles li { display: flex; flex-direction: column; border-left: var(--line) solid var(--border); padding-left: var(--s3); }
+.roles strong { font-weight: var(--fw-medium); }
 
 /* Placeholder: marks content still to come. Remove each one as real content lands. */
 .placeholder { border: var(--line) dashed var(--border); border-radius: var(--r-card); padding: var(--s3) var(--s4); color: var(--text-muted); }
