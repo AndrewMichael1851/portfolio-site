@@ -50,6 +50,8 @@
   --line: 1px;
   --line-art-width: 1.25;
   --focus-width: 3px;
+  --logo-size: 2rem;
+  --logo-round: 8;     /* corner rounding on the logo, in its own drawing units */
   --r-control: 0.25rem;
   --r-card: 0.25rem;
   --shadow: none;

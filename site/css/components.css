@@ -1,5 +1,5 @@
 /* Base styles and the component set. Every value comes from tokens.css.
-   Components: .orrery, .skip-link, .site-header, .nav, .page, .stack, .eyebrow, .hero, .line-art, .section,
+   Components: .orrery, .logo, .skip-link, .site-header, .nav, .page, .stack, .eyebrow, .hero, .line-art, .section,
    .card, .card-grid, .button, .tag-list/.tag, .timeline, .facts, .contact-list, .site-footer, .placeholder.
    Add to this list rather than writing one-off styles. */
 
@@ -54,12 +54,17 @@ img { max-width: 100%; height: auto; display: block; }
 .skip-link:focus { top: var(--s3); }
 
 /* Header and nav */
-.site-header__inner { max-width: var(--page); margin: 0 auto; padding: var(--s4); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s3); }
-.site-header__name { font-size: var(--fs-sm); font-weight: var(--fw-medium); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text); text-decoration: none; }
+.site-header__inner { max-width: var(--page); margin: 0 auto; padding: var(--s4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+.site-header__name { display: inline-flex; align-items: center; gap: var(--s3); font-size: var(--fs-sm); font-weight: var(--fw-medium); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text); text-decoration: none; }
 .nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
 .nav a { color: var(--text-muted); text-decoration: none; font-size: var(--fs-sm); letter-spacing: var(--tracking-title); text-transform: uppercase; }
 .nav a:hover { color: var(--text); text-decoration: underline; }
 .nav a[aria-current="page"] { color: var(--text); text-decoration: underline; }
+
+/* Logo: the "A." mark, redrawn from Andrew's original. The dot is the orbit accent. */
+.logo { width: var(--logo-size); height: var(--logo-size); flex: none; }
+.logo__a { fill: var(--text); fill-rule: evenodd; stroke: var(--text); stroke-width: var(--logo-round); stroke-linejoin: round; }
+.logo__dot { fill: var(--line-art-accent); }
 
 /* Page layout */
 .page { flex: 1; width: 100%; max-width: var(--page); margin: 0 auto; padding: var(--s5) var(--s4) var(--s6); }
