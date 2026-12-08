@@ -1,0 +1,81 @@
+/* Base styles and the component set. Every value comes from tokens.css.
+   Components: .skip-link, .site-header, .nav, .page, .stack, .hero, .card, .card-grid,
+   .button, .tag, .timeline, .site-footer, .placeholder. Add to this list rather than writing one-off styles. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+h1, h2, h3 { line-height: var(--lh-tight); font-weight: var(--fw-bold); margin: 0; }
+h1 { font-size: var(--fs-2xl); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+p, ul, ol { margin: 0; }
+
+a { color: var(--accent); text-underline-offset: var(--s1); }
+a:hover { text-decoration-thickness: var(--focus-width); }
+:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--s1); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* Skip link */
+.skip-link { position: absolute; left: var(--s3); top: calc(-1 * var(--s6)); background: var(--accent); color: var(--accent-text); padding: var(--s2) var(--s3); border-radius: var(--r-control); }
+.skip-link:focus { top: var(--s3); }
+
+/* Header and nav */
+.site-header { border-bottom: var(--line) solid var(--border); }
+.site-header__inner { max-width: var(--page); margin: 0 auto; padding: var(--s3) var(--s4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+.site-header__name { font-size: var(--fs-lg); font-weight: var(--fw-bold); color: var(--text); text-decoration: none; }
+.nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
+.nav a { color: var(--text); text-decoration: none; font-size: var(--fs-md); }
+.nav a:hover { text-decoration: underline; }
+.nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
+
+/* Page layout */
+.page { max-width: var(--page); margin: 0 auto; padding: var(--s5) var(--s4) var(--s6); }
+.stack { display: flex; flex-direction: column; gap: var(--s4); }
+.stack > p, .stack > ul { max-width: var(--measure); }
+.lead { font-size: var(--fs-lg); color: var(--text-muted); max-width: var(--measure); }
+.muted { color: var(--text-muted); }
+
+/* Hero */
+.hero { display: grid; gap: var(--s5); align-items: center; grid-template-columns: 1fr; }
+.hero__title { font-size: var(--fs-3xl); }
+.hero__photo { width: 12rem; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: var(--line) solid var(--border); }
+@media (min-width: 48rem) { .hero { grid-template-columns: 1fr auto; } }
+
+/* Cards */
+.card-grid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+.card { background: var(--surface); border: var(--line) solid var(--border); border-radius: var(--r-card); padding: var(--s4); display: flex; flex-direction: column; gap: var(--s3); box-shadow: var(--shadow); }
+.card__title a { color: var(--text); }
+
+/* Buttons */
+.button { display: inline-block; background: var(--accent); color: var(--accent-text); padding: var(--s2) var(--s4); border-radius: var(--r-control); font-size: var(--fs-md); font-weight: var(--fw-bold); text-decoration: none; }
+.button:hover { text-decoration: underline; }
+.button--quiet { background: var(--bg); color: var(--accent); border: var(--line) solid var(--accent); }
+.button-row { display: flex; flex-wrap: wrap; gap: var(--s3); }
+
+/* Tags */
+.tag-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
+.tag { font-size: var(--fs-sm); color: var(--text-muted); border: var(--line) solid var(--border); border-radius: var(--r-control); padding: 0 var(--s2); }
+
+/* Timeline (experience) */
+.timeline { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s5); }
+.timeline__item { display: flex; flex-direction: column; gap: var(--s2); border-left: var(--focus-width) solid var(--border); padding-left: var(--s4); }
+.timeline__meta { font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* Placeholder: marks content still to come. Remove each one as real content lands. */
+.placeholder { border: var(--line) dashed var(--border); border-radius: var(--r-card); padding: var(--s3) var(--s4); color: var(--text-muted); }
+
+/* Footer */
+.site-footer { border-top: var(--line) solid var(--border); }
+.site-footer__inner { max-width: var(--page); margin: 0 auto; padding: var(--s4); font-size: var(--fs-sm); color: var(--text-muted); }
