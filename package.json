@@ -7,8 +7,7 @@
     "dev": "wrangler dev",
     "build": "node scripts/check-design.mjs",
     "check:design": "node scripts/check-design.mjs",
-    "deploy": "wrangler deploy",
-    "resume": "node scripts/build-resume.mjs"
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.171.1"
