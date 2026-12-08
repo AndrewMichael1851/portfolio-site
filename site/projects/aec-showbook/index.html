@@ -4,13 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AEC Showbook · Andrew Michael</title>
-  <meta name="description" content="Case study: AEC Showbook, an offline-first conference app.">
+  <meta name="description" content="Case study: AEC Showbook, an offline-first conference app for AEC business development teams.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/components.css">
 </head>
 <body>
+  <svg class="orrery" viewBox="-400 -330 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g transform="scale(1 0.42)">
+      <path class="orrery__grid" d="M-900 0 H900 M-450 -780 L450 780 M450 -780 L-450 780"/>
+      <circle class="orrery__ring" r="60"/><circle class="orrery__ring" r="100"/><circle class="orrery__ring" r="145"/>
+      <circle class="orrery__ring" r="195"/><circle class="orrery__ring" r="270"/><circle class="orrery__ring" r="350"/>
+      <circle class="orrery__sun" r="11"/>
+      <g transform="rotate(200)"><g class="orrery__orbit orrery__orbit--1"><circle class="orrery__planet" cx="60" r="3"/></g></g>
+      <g transform="rotate(320)"><g class="orrery__orbit orrery__orbit--2"><circle class="orrery__planet" cx="100" r="4.5"/></g></g>
+      <g transform="rotate(40)"><g class="orrery__orbit orrery__orbit--3"><circle class="orrery__planet" cx="145" r="5"/></g></g>
+      <g transform="rotate(110)"><g class="orrery__orbit orrery__orbit--4"><circle class="orrery__planet orrery__planet--accent" cx="195" r="4"/></g></g>
+      <g transform="rotate(250)"><g class="orrery__orbit orrery__orbit--5"><circle class="orrery__planet" cx="270" r="9"/></g></g>
+      <g transform="rotate(160)"><g class="orrery__orbit orrery__orbit--6"><circle class="orrery__planet" cx="350" r="7"/><ellipse class="orrery__ring-band" cx="350" rx="14" ry="5"/></g></g>
+    </g>
+  </svg>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
@@ -27,23 +41,47 @@
   </header>
   <main id="main" class="page">
     <article class="stack">
-      <p class="muted"><a href="/projects/">Projects</a></p>
+      <p class="eyebrow"><a href="/projects/">Projects</a> · Case study</p>
       <h1>AEC Showbook</h1>
-      <p class="lead">Conferences, in your pocket. An offline-first web app for business development staff and project managers at design engineering firms.</p>
+      <p class="lead">Conferences, in your pocket. An offline-first web app for business development staff and project managers at design and engineering firms.</p>
       <div class="button-row">
         <a class="button" href="https://aecshowbook.com">Visit aecshowbook.com</a>
       </div>
-      <h2>The problem</h2>
-      <div class="placeholder"><p>Coming from Andrew.</p></div>
-      <h2>What I built</h2>
-      <div class="placeholder"><p>Coming from Andrew.</p></div>
-      <h2>Outcome</h2>
-      <div class="placeholder"><p>Coming from Andrew.</p></div>
+      <svg class="line-art line-art--card" viewBox="0 0 200 140" role="img" aria-label="Line drawing: a phone on a lanyard showing a QR code.">
+            <path d="M60 2 L92 14"/><path d="M140 2 L108 14"/>
+            <rect x="70" y="14" width="60" height="120" rx="8"/>
+            <rect x="80" y="40" width="16" height="16"/><rect x="104" y="40" width="16" height="16"/><rect x="80" y="64" width="16" height="16"/>
+            <path d="M104 64 L112 64 M116 64 L120 64 M104 72 L108 72 M112 72 L120 80 M104 80 L108 80"/>
+            <path class="accent" d="M82 100 L118 100"/><path d="M82 110 L110 110"/>
+          </svg>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Design and build</dd></div>
+        <div><dt>Platform</dt><dd>Installable web app, iPhone and Android</dd></div>
+        <div><dt>Stack</dt><dd>React, TypeScript, IndexedDB, Cloudflare Workers</dd></div>
+      </dl>
+      <section class="section" aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <p>Every conference ends the same way: scattered notes, a stack of paper business cards and a spreadsheet someone has to clean up before anything reaches the CRM. Leads go cold while the data is retyped.</p>
+      </section>
+      <section class="section" aria-labelledby="built">
+        <h2 id="built">What I built</h2>
+        <ul>
+          <li>A hub for each conference: the people to find, the contacts you met and the links you want to share.</li>
+          <li>A digital business card shown as a full-screen QR code, with your headshot in the middle.</li>
+          <li>Quick capture: scan a QR code or photograph a business card, and on-device text reading fills in the contact.</li>
+          <li>Exports ready to import into Vantagepoint and HubSpot, plus a one-page show report of hot leads and follow-ups.</li>
+          <li>Attendee lists imported from Excel or CSV, and backup and restore to a single file.</li>
+        </ul>
+      </section>
+      <section class="section" aria-labelledby="choices">
+        <h2 id="choices">Design choices</h2>
+        <p>Everything stays on the phone. There's no backend and no sign-in, so it works on a convention floor with no signal and never holds anyone else's data. It installs to the home screen and is laid out for one-handed use.</p>
+      </section>
     </article>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p>© Andrew Michael</p>
+      <p>© 2026 Andrew Michael · Richmond, Virginia</p>
     </div>
   </footer>
 </body>
