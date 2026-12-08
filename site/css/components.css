@@ -1,6 +1,7 @@
 /* Base styles and the component set. Every value comes from tokens.css.
-   Components: .orrery, .logo, .stop, .portrait, .roles, .skip-link, .site-header, .nav, .page, .stack, .eyebrow, .hero, .line-art, .section,
-   .card, .card-grid, .button, .tag-list/.tag, .timeline, .facts, .contact-list, .site-footer, .placeholder.
+   Components: .orrery, .logo, .stop, .stop__marker, .portrait, .roles, .skip-link, .site-header, .nav, .page, .stack, .eyebrow,
+   .hero, .data-rule, .highlights, .line-art, .section, .card, .card-grid, .button, .tag-list/.tag, .timeline, .facts,
+   .contact-list, .site-footer, .placeholder, .resume-contact.
    Add to this list rather than writing one-off styles. */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -20,21 +21,22 @@ body {
   flex-direction: column;
 }
 
-h1, h2, h3 { line-height: var(--lh-tight); font-weight: var(--fw-medium); letter-spacing: var(--tracking-title); margin: 0; }
-h1 { font-size: var(--fs-2xl); text-transform: uppercase; }
-h2 { font-size: var(--fs-xl); }
-h3 { font-size: var(--fs-lg); }
+h1, h2, h3 { font-family: var(--font-display); line-height: var(--lh-tight); font-weight: var(--fw-medium); letter-spacing: var(--tracking-display); margin: 0; }
+h1 { font-size: var(--fs-2xl); }
+h2 { font-size: var(--fs-2xl); }
+h3 { font-size: var(--fs-lg); letter-spacing: var(--tracking-title); }
 p, ul, ol { margin: 0; }
 
 a { color: var(--accent); text-underline-offset: var(--s1); }
-a:hover { text-decoration-thickness: var(--focus-width); }
+a:hover { text-decoration-thickness: var(--nav-underline); }
 :focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--s1); }
 
 img { max-width: 100%; height: auto; display: block; }
 
-/* Orrery: a minimal planetary model turning slowly behind every page. Decorative only. */
-.orrery { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: var(--orbit-opacity); }
+/* Orrery: a minimal planetary model turning slowly behind every page, under a faint starfield. Decorative only. */
+.orrery { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: var(--orbit-opacity); transform: translateX(var(--orbit-shift)); }
 .orrery * { vector-effect: non-scaling-stroke; }
+.orrery__stars circle { fill: var(--star); }
 .orrery__grid, .orrery__ring, .orrery__ring-band { fill: none; stroke: var(--orbit-line); stroke-width: var(--orbit-line-width); }
 .orrery__sun { fill: var(--orbit-sun); }
 .orrery__planet { fill: var(--orbit-planet); }
@@ -52,11 +54,16 @@ img { max-width: 100%; height: auto; display: block; }
 .orrery__zoom { transform-box: view-box; transform-origin: 0 0; transform: scale(calc(var(--orbit-zoom-from) + (var(--orbit-zoom-to) - var(--orbit-zoom-from)) * var(--p))); }
 .orrery__spin { transform-box: view-box; transform-origin: 0 0; transform: rotate(calc(var(--orbit-spin) * var(--p))); }
 
-/* Each stop lights up its own orbit and planet. */
+/* Each stop lights up its own orbit and planet, with a soft glow behind the ring. */
 .orrery__ring, .orrery__planet { transition: stroke var(--orbit-ease), fill var(--orbit-ease), stroke-width var(--orbit-ease); }
+.orrery__glow { fill: none; stroke: var(--line-art-accent); stroke-width: var(--orbit-glow-width); opacity: 0; transition: opacity var(--orbit-ease); }
 body[data-stop] .orrery__planet--accent { fill: var(--orbit-planet); }
 .orrery { transition: opacity var(--orbit-ease); }
-body[data-stop] .orrery { opacity: var(--orbit-opacity-reading); }
+body[data-stop] .orrery, body:has(.page > .stack) .orrery { opacity: var(--orbit-opacity-reading); }
+body[data-stop="about"] .orrery__glow--about,
+body[data-stop="experience"] .orrery__glow--experience,
+body[data-stop="projects"] .orrery__glow--projects,
+body[data-stop="contact"] .orrery__glow--contact { opacity: var(--orbit-glow-opacity); }
 body[data-stop="about"] .orrery__ring--about,
 body[data-stop="experience"] .orrery__ring--experience,
 body[data-stop="projects"] .orrery__ring--projects,
@@ -69,22 +76,22 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 @media (prefers-reduced-motion: reduce) {
   .orrery__orbit { animation: none; }
   .orrery__zoom, .orrery__spin { transform: none; }
-  .orrery__ring, .orrery__planet { transition: none; }
+  .orrery__ring, .orrery__planet, .orrery__glow, .orrery { transition: none; }
 }
 
 /* Skip link */
-.skip-link { position: absolute; left: var(--s3); top: calc(-1 * var(--s6)); background: var(--accent); color: var(--accent-text); padding: var(--s2) var(--s3); border-radius: var(--r-control); }
+.skip-link { position: absolute; left: var(--s3); top: calc(-1 * var(--s6)); background: var(--accent); color: var(--accent-text); padding: var(--s2) var(--s3); border-radius: var(--r-chip); z-index: 1; }
 .skip-link:focus { top: var(--s3); }
 
 /* Header and nav */
 .site-header__inner { max-width: var(--page); margin: 0 auto; padding: var(--s4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
-.site-header__name { display: inline-flex; align-items: center; gap: var(--s3); font-size: var(--fs-sm); font-weight: var(--fw-medium); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text); text-decoration: none; }
+.site-header__name { display: inline-flex; align-items: center; gap: var(--s3); font-family: var(--font-display); font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--text); text-decoration: none; }
 .nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
-.nav a { color: var(--text-muted); text-decoration: none; font-size: var(--fs-sm); letter-spacing: var(--tracking-title); text-transform: uppercase; }
-.nav a:hover { color: var(--text); text-decoration: underline; }
-.nav a[aria-current] { color: var(--text); text-decoration: underline; }
+.nav a { color: var(--text-muted); text-decoration: none; font-size: var(--fs-sm); font-weight: var(--fw-medium); padding-bottom: var(--s1); border-bottom: var(--nav-underline) solid transparent; }
+.nav a:hover { color: var(--text); }
+.nav a[aria-current] { color: var(--text); border-bottom-color: var(--line-art-accent); }
 
-/* Logo: the "A." mark, redrawn from Andrew's original. The dot is the orbit accent. */
+/* Logo: the "A." mark. The dot is the orbit accent. */
 .logo { width: var(--logo-size); height: var(--logo-size); flex: none; }
 .logo__a { fill: var(--text); fill-rule: evenodd; stroke: var(--text); stroke-width: var(--logo-round); stroke-linejoin: round; }
 .logo__dot { fill: var(--line-art-accent); }
@@ -95,17 +102,27 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 .stack > p, .stack > ul { max-width: var(--measure); }
 .section { display: flex; flex-direction: column; gap: var(--s3); padding-top: var(--s5); border-top: var(--line) solid var(--border); }
 .section > p, .section > ul { max-width: var(--measure); }
-.lead { font-size: var(--fs-lg); color: var(--text-muted); max-width: var(--measure); }
+.lead { font-size: var(--fs-lg); line-height: var(--lh-body); color: var(--text-muted); max-width: var(--measure); }
 .muted { color: var(--text-muted); }
 
-/* Eyebrow: spaced capitals above a title */
-.eyebrow { font-size: var(--fs-sm); font-weight: var(--fw-medium); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted); }
+/* Eyebrow: a small label in spaced mono capitals. The only place capitals are used. */
+.eyebrow { font-family: var(--font-mono); font-size: var(--fs-sm); font-weight: var(--fw-medium); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted); }
 
-/* Hero */
-.hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s3); padding: var(--s6) 0; min-height: 60vh; justify-content: center; }
-.hero__title { font-size: var(--fs-3xl); font-weight: var(--fw-regular); letter-spacing: var(--tracking-wide); }
-.hero .lead { margin: 0 auto; }
-.hero .stop__panel { align-items: center; background: var(--panel-bg-soft); }
+/* Hero: the name on the left, the orrery to the right. */
+.hero { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); padding: var(--s6) 0 var(--s7); min-height: 70vh; justify-content: center; }
+.hero__title { font-size: var(--fs-3xl); font-weight: var(--fw-medium); letter-spacing: var(--tracking-display); }
+.hero .stop__panel { align-items: flex-start; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; max-width: var(--measure); }
+
+/* Data rule: a thin strip of facts under the name, like a line of mission data. */
+.data-rule { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); padding: var(--s2) 0; border-top: var(--line) solid var(--border); border-bottom: var(--line) solid var(--border); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-muted); }
+.data-rule li + li::before { content: "/"; color: var(--accent); margin-right: var(--s3); }
+
+/* Highlights: headline results, as small cards. */
+.highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--s3); margin: var(--s3) 0 0; width: 100%; }
+.highlights > div { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s3) var(--s4); border-radius: var(--r-card); background: var(--surface); border: var(--line) solid var(--border); }
+.highlights dt { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--text); }
+.highlights dd { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
+.highlights__note { font-size: var(--fs-sm); color: var(--text-muted); }
 
 /* Line art: inline SVG drawings. Strokes only, coloured from tokens. */
 .line-art { display: block; width: 100%; height: auto; }
@@ -115,32 +132,34 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 .line-art--card { max-width: 12rem; }
 
 /* Cards */
-.card-grid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+.card-grid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
 .card { background: var(--surface); border: var(--line) solid var(--border); border-radius: var(--r-card); padding: var(--s4); display: flex; flex-direction: column; gap: var(--s3); box-shadow: var(--shadow); }
-.card__title a { color: var(--text); }
+.card h3 { font-size: var(--fs-lg); }
+.card__title a { color: var(--text); text-decoration: none; }
+.card__title a:hover { text-decoration: underline; }
 
-/* Buttons */
-.button { display: inline-block; background: var(--accent); color: var(--accent-text); padding: var(--s2) var(--s4); border: var(--line) solid var(--accent); border-radius: var(--r-control); font-size: var(--fs-sm); font-weight: var(--fw-medium); letter-spacing: var(--tracking-title); text-transform: uppercase; text-decoration: none; }
+/* Buttons: pills, at least 48px tall. */
+.button { display: inline-flex; align-items: center; min-height: var(--control-height); background: var(--accent); color: var(--accent-text); padding: 0 var(--s4); border: var(--line) solid var(--accent); border-radius: var(--r-control); font-size: var(--fs-sm); font-weight: var(--fw-bold); text-decoration: none; }
 .button:hover { text-decoration: underline; }
-.button--quiet { background: var(--bg); color: var(--accent); }
+.button--quiet { background: transparent; color: var(--text); border-color: var(--border); }
 .button-row { display: flex; flex-wrap: wrap; gap: var(--s3); }
-.hero .button-row { justify-content: center; }
 
 /* Tags */
 .tag-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
-.tag { font-size: var(--fs-sm); color: var(--text-muted); border: var(--line) solid var(--border); border-radius: var(--r-control); padding: 0 var(--s2); }
+.tag { font-size: var(--fs-sm); color: var(--text-muted); border: var(--line) solid var(--border); border-radius: var(--r-control); padding: 0 var(--s3); }
 
 /* Timeline (experience) */
 .timeline { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s5); }
 .timeline__item { display: flex; flex-direction: column; gap: var(--s2); border-left: var(--line) solid var(--border); padding-left: var(--s4); }
-.timeline__meta { font-size: var(--fs-sm); color: var(--text-muted); letter-spacing: var(--tracking-title); }
+.timeline__item h2 { font-size: var(--fs-xl); }
+.timeline__meta { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-muted); }
 .timeline__item > p { max-width: var(--measure); }
 .timeline__item h3 { margin-top: var(--s3); }
 .timeline__item ul { padding-left: var(--s4); display: flex; flex-direction: column; gap: var(--s2); max-width: var(--measure); }
 
 /* Facts: label and value pairs */
-.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--s4); margin: 0; }
-.facts dt { font-size: var(--fs-sm); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--s4); margin: 0; }
+.facts dt { font-family: var(--font-mono); font-size: var(--fs-sm); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted); }
 .facts dd { margin: 0; }
 
 /* Contact list */
@@ -153,35 +172,30 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 .stop__panel > p, .stop__panel > ul { max-width: var(--measure); }
 /* Inner pages read on one panel, the same as the home stops. */
 .page > .stack { padding: var(--s4); margin: 0 calc(-1 * var(--s4)); background: var(--panel-bg); -webkit-backdrop-filter: var(--panel-blur); backdrop-filter: var(--panel-blur); border-radius: var(--r-card); }
-@media (max-width: 40rem) { .stop__panel, .page > .stack { background: var(--panel-bg-phone); -webkit-backdrop-filter: var(--panel-blur-phone); backdrop-filter: var(--panel-blur-phone); } .hero .stop__panel { background: var(--panel-bg-soft); } }
-.stop__marker { display: inline-flex; align-items: center; gap: var(--s2); }
-.stop__marker::before { content: ""; width: var(--s2); height: var(--s2); border-radius: 50%; background: var(--line-art-accent); }
+@media (max-width: 40rem) { .stop__panel, .page > .stack { background: var(--panel-bg-phone); -webkit-backdrop-filter: var(--panel-blur-phone); backdrop-filter: var(--panel-blur-phone); } .hero .stop__panel { background: var(--panel-bg-soft); -webkit-backdrop-filter: var(--panel-blur-phone); backdrop-filter: var(--panel-blur-phone); } }
+/* Stop marker: "01 —— About", numbered like a mission log. */
+.stop__marker { display: inline-flex; align-items: center; gap: var(--s3); }
+.stop__num { color: var(--accent); display: inline-flex; align-items: center; gap: var(--s3); }
+.stop__num::after { content: ""; width: var(--rule-width); height: var(--line); background: var(--border); }
 
-/* Portrait: the one photo on the site, round with a fine line, like a planet. */
-.portrait { width: var(--portrait-size); height: var(--portrait-size); border-radius: 50%; object-fit: cover; border: var(--line) solid var(--border); }
+/* Portrait: the one photo on the site, round with an accent ring, like a planet. */
+.portrait { width: var(--portrait-size); height: var(--portrait-size); border-radius: 50%; object-fit: cover; border: var(--line) solid var(--line-art-accent); }
 
 /* Roles: a compact experience list */
 .roles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s3); max-width: var(--measure); }
 .roles li { display: flex; flex-direction: column; border-left: var(--line) solid var(--border); padding-left: var(--s3); }
-.roles strong { font-weight: var(--fw-medium); }
+.roles strong { font-weight: var(--fw-bold); }
 
 /* Placeholder: marks content still to come. Remove each one as real content lands. */
 .placeholder { border: var(--line) dashed var(--border); border-radius: var(--r-card); padding: var(--s3) var(--s4); color: var(--text-muted); }
 
 /* Footer */
-.site-footer__inner { max-width: var(--page); margin: 0 auto; padding: var(--s4); font-size: var(--fs-sm); color: var(--text-muted); letter-spacing: var(--tracking-title); }
+.site-footer__inner { max-width: var(--page); margin: 0 auto; padding: var(--s4); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-muted); }
 
-/* Highlights: two or three headline results under the hero. */
-.highlights { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3) var(--s4); margin: var(--s3) 0 0; width: 100%; max-width: var(--measure); }
-.highlights > div { flex: 1 1 10rem; display: flex; flex-direction: column; gap: var(--s1); border-top: var(--line) solid var(--border); padding-top: var(--s3); }
-.highlights dt { font-size: var(--fs-xl); font-weight: var(--fw-medium); letter-spacing: var(--tracking-title); color: var(--text); }
-.highlights dd { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
-.highlights__note { font-size: var(--fs-sm); color: var(--text-muted); }
-
-/* Resume contact line: name and links at the top of the Experience page and its PDF. */
+/* Resume contact line: name and links at the top of the Experience page. */
 .resume-contact { font-size: var(--fs-sm); color: var(--text-muted); }
 
-/* Print: the Experience page doubles as the resume PDF. Plain page, no orrery or navigation. */
+/* Print: a plain paper copy. No orrery or navigation. */
 @media print {
   .orrery, .skip-link, .site-header .nav, .site-footer, .button-row { display: none; }
   body { background: var(--bg); }
