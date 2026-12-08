@@ -118,7 +118,7 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 .data-rule li + li::before { content: "/"; color: var(--accent); margin-right: var(--s3); }
 
 /* Highlights: headline results, as small cards. */
-.highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--s3); margin: var(--s3) 0 0; width: 100%; }
+.highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--s3); margin: var(--s3) 0 0; width: 100%; }
 .highlights > div { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s3) var(--s4); border-radius: var(--r-card); background: var(--surface); border: var(--line) solid var(--border); }
 .highlights dt { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--text); }
 .highlights dd { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
