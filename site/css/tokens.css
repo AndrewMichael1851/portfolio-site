@@ -1,7 +1,7 @@
 /* Design tokens: the only place raw colours, sizes, spaces, corners and shadows are allowed.
    scripts/check-design.mjs fails the build if any other stylesheet or page adds its own.
-   Direction: "Deep space" (D1, chosen 2026-12-08). Dark sky when the device is in dark mode,
-   a matching daytime palette otherwise. Every text pair meets WCAG AA at least. */
+   Direction: "Deep space" (D1, chosen 2026-12-08). Always dark, on every device (Andrew's choice).
+   Every text pair meets WCAG AA at least. */
 
 /* Fonts, self-hosted (SIL Open Font License). */
 @font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -10,24 +10,24 @@
 @font-face { font-family: "IBM Plex Mono"; src: url("/fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  /* Colour: daytime. Contrast on --bg / --surface in comments. */
-  --bg: #eef1f5;
-  --surface: #e2e8ef;
-  --raised: #ffffff;
-  --text: #060b13;        /* 18.0 / 16.0 */
-  --text-muted: #43546a;  /* 7.0 / 6.3 */
-  --border: #c9d3de;      /* lines only */
-  --accent: #b24a0c;      /* 5.0 / 4.6: buttons, links, stop numbers */
-  --accent-text: #f7f8fa;
-  --focus: #b24a0c;
-  --line-art: #43546a;
-  --line-art-accent: #d9692a; /* planets and markers, never text */
-  --orbit-line: #9fb0c2;
-  --orbit-sun: #c9961c;
-  --orbit-planet: #7d8fa3;
-  --star: #9fb0c2;
+  /* Colour: deep space, on every device. Contrast on --bg / --surface in comments. */
+  --bg: #060b13;
+  --surface: #0d1520;
+  --raised: #132031;
+  --text: #f1ece0;        /* 16.9 / 15.7 */
+  --text-muted: #9fb0c0;  /* 8.9 / 8.2 */
+  --border: #1d2b3c;      /* lines only */
+  --accent: #ff9d5c;      /* 9.4 / 8.7: buttons, links, stop numbers */
+  --accent-text: #060b13;
+  --focus: #ff9d5c;
+  --line-art: #9fb0c0;
+  --line-art-accent: #ff9d5c; /* planets and markers */
+  --orbit-line: #33475c;
+  --orbit-sun: #e3b341;
+  --orbit-planet: #4d6378;
+  --star: #f1ece0;
 
   /* Type: Space Grotesk for headings and numbers, Inter for reading, Plex Mono for labels. */
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -102,26 +102,6 @@
   :root { --orbit-shift: 22%; --panel-bg: transparent; --panel-blur: none; }
 }
 
-/* Colour: deep space, follows the device. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #060b13;
-    --surface: #0d1520;
-    --raised: #132031;
-    --text: #f1ece0;        /* 16.9 / 15.7 */
-    --text-muted: #9fb0c0;  /* 8.9 / 8.2 */
-    --border: #1d2b3c;
-    --accent: #ff9d5c;      /* 9.4 / 8.7 */
-    --accent-text: #060b13;
-    --focus: #ff9d5c;
-    --line-art: #9fb0c0;
-    --line-art-accent: #ff9d5c;
-    --orbit-line: #33475c;
-    --orbit-sun: #e3b341;
-    --orbit-planet: #4d6378;
-    --star: #f1ece0;
-  }
-}
 
 /* Print: a plain paper copy of any page. Light colours always, and a type scale sized for paper. */
 @media print {
