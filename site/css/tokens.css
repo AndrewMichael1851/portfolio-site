@@ -1,69 +1,87 @@
 /* Design tokens: the only place raw colours, sizes, spaces, corners and shadows are allowed.
    scripts/check-design.mjs fails the build if any other stylesheet or page adds its own.
-   Palette: Solarized (Ethan Schoonover). Text colours are darkened or lightened Solarized tones
-   so every text pair meets WCAG AA at least (body text is AAA). */
+   Direction: "Deep space" (D1, chosen 2026-12-08). Dark sky when the device is in dark mode,
+   a matching daytime palette otherwise. Every text pair meets WCAG AA at least. */
+
+/* Fonts, self-hosted (SIL Open Font License). */
+@font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
 :root {
   color-scheme: light dark;
 
-  /* Colour: Solarized Light. Contrast on --bg / --surface in comments. */
-  --bg: #fdf6e3;          /* base3 */
-  --surface: #eee8d5;     /* base2 */
-  --text: #073642;        /* base02: 12.1 / 10.6 */
-  --text-muted: #4b6068;  /* darkened base01: 6.1 / 5.4 */
-  --border: #93a1a1;      /* base1 */
-  --accent: #155a8a;      /* darkened blue: 6.8 / 6.0 */
-  --accent-text: #fdf6e3;
-  --focus: #268bd2;       /* blue */
-  --line-art: #586e75;    /* base01: drawings only, not text */
-  --line-art-accent: #cb4b16; /* orange: one detail per drawing */
-  --orbit-line: #93a1a1;  /* base1: background orrery rings, drawn faint */
-  --orbit-sun: #b58900;   /* yellow */
-  --orbit-planet: #657b83; /* base00 */
+  /* Colour: daytime. Contrast on --bg / --surface in comments. */
+  --bg: #eef1f5;
+  --surface: #e2e8ef;
+  --raised: #ffffff;
+  --text: #060b13;        /* 18.0 / 16.0 */
+  --text-muted: #43546a;  /* 7.0 / 6.3 */
+  --border: #c9d3de;      /* lines only */
+  --accent: #b24a0c;      /* 5.0 / 4.6: buttons, links, stop numbers */
+  --accent-text: #f7f8fa;
+  --focus: #b24a0c;
+  --line-art: #43546a;
+  --line-art-accent: #d9692a; /* planets and markers, never text */
+  --orbit-line: #9fb0c2;
+  --orbit-sun: #c9961c;
+  --orbit-planet: #7d8fa3;
+  --star: #9fb0c2;
 
-  /* Type: six steps, smallest is 16px. */
-  --font-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --fs-sm: 1rem;      /* 16px: eyebrows, meta, tags */
+  /* Type: Space Grotesk for headings and numbers, Inter for reading, Plex Mono for labels. */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --fs-sm: 1rem;      /* 16px: labels, meta, tags */
   --fs-md: 1.125rem;  /* 18px: body */
   --fs-lg: 1.375rem;  /* 22px: lead, card titles */
-  --fs-xl: 1.75rem;   /* 28px: section headings */
-  --fs-2xl: 2.25rem;  /* 36px: page titles */
-  --fs-3xl: 3rem;     /* 48px: home hero */
+  --fs-xl: 1.75rem;   /* 28px: stats, sub-headings */
+  --fs-2xl: 2.5rem;   /* 40px: section headings, page titles */
+  --fs-3xl: clamp(2.75rem, 1.6rem + 4.6vw, 5rem); /* 44 to 80px: home hero */
   --lh-body: 1.6;
-  --lh-tight: 1.2;
+  --lh-tight: 1.1;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-bold: 600;
-  --tracking-wide: 0.3em;   /* spaced capitals, as on an architectural title block */
-  --tracking-title: 0.08em;
+  --tracking-wide: 0.14em;   /* labels in capitals */
+  --tracking-title: 0;
+  --tracking-display: -0.02em;
 
-  /* Space: six steps. */
-  --s1: 0.25rem;
-  --s2: 0.5rem;
-  --s3: 1rem;
-  --s4: 1.5rem;
-  --s5: 2.5rem;
-  --s6: 4rem;
+  /* Space: a 4 and 8 grid. */
+  --s1: 0.25rem;  /* 4 */
+  --s2: 0.5rem;   /* 8 */
+  --s3: 1rem;     /* 16 */
+  --s4: 1.5rem;   /* 24 */
+  --s5: 3rem;     /* 48 */
+  --s6: 4rem;     /* 64 */
+  --s7: 6rem;     /* 96 */
 
   /* Layout, lines, corners, shadow. */
   --measure: 42rem;
-  --page: 68rem;
+  --page: 72rem;
   --line: 1px;
   --line-art-width: 1.25;
   --focus-width: 3px;
   --logo-size: 2rem;
-  --portrait-size: 10rem;
-  --logo-round: 8;     /* corner rounding on the logo, in its own drawing units */
-  --r-control: 0.25rem;
-  --r-card: 0.25rem;
+  --portrait-size: 12.5rem;
+  --logo-round: 8;
+  --r-control: 999px;  /* pill buttons */
+  --r-card: 1.25rem;
+  --r-chip: 0.5rem;
   --shadow: none;
+  --control-height: 3rem; /* 48px touch target */
+  --rule-width: 2rem;     /* the short line in "01 —— About" */
+  --nav-underline: 2px;
 
-  /* Background orrery. Faint enough that every text pair keeps its contrast. */
-  --orbit-opacity: 0.45;
+  /* Background orrery. */
+  --orbit-opacity: 0.7;
   --orbit-line-width: 1;
-  --orbit-line-width-active: 2;
-  --orbit-year: 60s;      /* one turn of the third ring; the others scale from it */
-  /* Scroll journey on the home page: --p runs 0 to 1 as you scroll (set by js/orbit.js).
-     The system starts close on the sun and pulls back while turning. Other pages sit at 1. */
+  --orbit-line-width-active: 1.75;
+  --orbit-glow-width: 6;
+  --orbit-glow-opacity: 0.18;
+  --orbit-year: 60s;
+  --orbit-shift: 0%;      /* the system sits right of centre on wide screens */
   --p: 1;
   --orbit-zoom-from: 2.4;
   --orbit-zoom-to: 1;
@@ -71,38 +89,44 @@
   --orbit-ease: 600ms;
   --orbit-focus-opacity: 1;
   --stop-min-height: 90vh;
-  /* Reading panels sit over the orrery so text never shares space with a moving line. */
-  --panel-bg: color-mix(in srgb, var(--bg) 90%, transparent);
+  --panel-bg: color-mix(in srgb, var(--bg) 88%, transparent);
   --panel-blur: blur(6px);
-  --panel-bg-phone: color-mix(in srgb, var(--bg) 66%, transparent);
-  --panel-blur-phone: blur(1.5px); /* phones: more of the orbits show through */
-  --panel-bg-soft: color-mix(in srgb, var(--bg) 60%, transparent); /* hero: lets the orrery glow through */
-  --orbit-opacity-reading: 0.35; /* the orrery dims while a stop is in view */
+  --panel-bg-phone: color-mix(in srgb, var(--bg) 70%, transparent);
+  --panel-blur-phone: blur(1.5px);
+  --panel-bg-soft: color-mix(in srgb, var(--bg) 55%, transparent);
+  --orbit-opacity-reading: 0.45; /* the orrery dims while a stop or an inner page is being read */
 }
 
-/* Colour: Solarized Dark, follows the device. */
+/* Wide screens: the system moves right of the text, so reading panels can go clear. */
+@media (min-width: 64rem) {
+  :root { --orbit-shift: 22%; --panel-bg: transparent; --panel-blur: none; }
+}
+
+/* Colour: deep space, follows the device. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #002b36;          /* base03 */
-    --surface: #073642;     /* base02 */
-    --text: #eee8d5;        /* base2: 12.3 / 10.6 */
-    --text-muted: #93a1a1;  /* base1: 5.6 / 4.9 */
-    --border: #586e75;      /* base01 */
-    --accent: #6fb3e8;      /* lightened blue: 6.6 / 5.8 */
-    --accent-text: #002b36;
-    --focus: #6fb3e8;
-    --line-art: #93a1a1;
-    --line-art-accent: #cb4b16;
-    --orbit-line: #586e75;
-    --orbit-sun: #b58900;
-    --orbit-planet: #839496;
+    --bg: #060b13;
+    --surface: #0d1520;
+    --raised: #132031;
+    --text: #f1ece0;        /* 16.9 / 15.7 */
+    --text-muted: #9fb0c0;  /* 8.9 / 8.2 */
+    --border: #1d2b3c;
+    --accent: #ff9d5c;      /* 9.4 / 8.7 */
+    --accent-text: #060b13;
+    --focus: #ff9d5c;
+    --line-art: #9fb0c0;
+    --line-art-accent: #ff9d5c;
+    --orbit-line: #33475c;
+    --orbit-sun: #e3b341;
+    --orbit-planet: #4d6378;
+    --star: #f1ece0;
   }
 }
 
-/* Print: the resume PDF. Light colours always, and a type scale sized for paper. */
+/* Print: a plain paper copy of any page. Light colours always, and a type scale sized for paper. */
 @media print {
   :root {
-    --bg: #ffffff; --surface: #ffffff; --text: #073642; --text-muted: #4b6068; --border: #93a1a1; --accent: #073642;
+    --bg: #ffffff; --surface: #ffffff; --text: #073642; --text-muted: #4b6068; --border: #93a1a1; --accent: #073642; --raised: #ffffff;
     --fs-sm: 8.5pt; --fs-md: 9.5pt; --fs-lg: 11pt; --fs-xl: 12pt; --fs-2xl: 16pt; --fs-3xl: 20pt;
     --lh-body: 1.35;
     --s1: 0.1rem; --s2: 0.2rem; --s3: 0.4rem; --s4: 0.6rem; --s5: 0.9rem; --s6: 1.2rem;
