@@ -153,6 +153,7 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 .stop__panel > p, .stop__panel > ul { max-width: var(--measure); }
 /* Inner pages read on one panel, the same as the home stops. */
 .page > .stack { padding: var(--s4); margin: 0 calc(-1 * var(--s4)); background: var(--panel-bg); -webkit-backdrop-filter: var(--panel-blur); backdrop-filter: var(--panel-blur); border-radius: var(--r-card); }
+@media (max-width: 40rem) { .stop__panel, .page > .stack { background: var(--panel-bg-phone); -webkit-backdrop-filter: var(--panel-blur-phone); backdrop-filter: var(--panel-blur-phone); } .hero .stop__panel { background: var(--panel-bg-soft); } }
 .stop__marker { display: inline-flex; align-items: center; gap: var(--s2); }
 .stop__marker::before { content: ""; width: var(--s2); height: var(--s2); border-radius: 50%; background: var(--line-art-accent); }
 
