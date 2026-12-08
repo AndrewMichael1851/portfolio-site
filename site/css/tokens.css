@@ -74,6 +74,8 @@
   /* Reading panels sit over the orrery so text never shares space with a moving line. */
   --panel-bg: color-mix(in srgb, var(--bg) 90%, transparent);
   --panel-blur: blur(6px);
+  --panel-bg-phone: color-mix(in srgb, var(--bg) 66%, transparent);
+  --panel-blur-phone: blur(1.5px); /* phones: more of the orbits show through */
   --panel-bg-soft: color-mix(in srgb, var(--bg) 60%, transparent); /* hero: lets the orrery glow through */
   --orbit-opacity-reading: 0.35; /* the orrery dims while a stop is in view */
 }
