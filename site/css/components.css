@@ -170,3 +170,27 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 
 /* Footer */
 .site-footer__inner { max-width: var(--page); margin: 0 auto; padding: var(--s4); font-size: var(--fs-sm); color: var(--text-muted); letter-spacing: var(--tracking-title); }
+
+/* Highlights: two or three headline results under the hero. */
+.highlights { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3) var(--s4); margin: var(--s3) 0 0; width: 100%; max-width: var(--measure); }
+.highlights > div { flex: 1 1 10rem; display: flex; flex-direction: column; gap: var(--s1); border-top: var(--line) solid var(--border); padding-top: var(--s3); }
+.highlights dt { font-size: var(--fs-xl); font-weight: var(--fw-medium); letter-spacing: var(--tracking-title); color: var(--text); }
+.highlights dd { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
+.highlights__note { font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* Resume contact line: name and links at the top of the Experience page and its PDF. */
+.resume-contact { font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* Print: the Experience page doubles as the resume PDF. Plain page, no orrery or navigation. */
+@media print {
+  .orrery, .skip-link, .site-header .nav, .site-footer, .button-row { display: none; }
+  body { background: var(--bg); }
+  .page { padding: 0; }
+  .page > .stack { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; margin: 0; }
+  .site-header__inner { padding: 0 0 var(--s3); }
+  .timeline { gap: var(--s4); }
+  h2, h3, .timeline__meta { break-after: avoid; }
+  .timeline__item li, .facts > div { break-inside: avoid; }
+  .section { padding-top: var(--s4); }
+  a { color: var(--text); text-decoration: none; }
+}

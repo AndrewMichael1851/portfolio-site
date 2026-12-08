@@ -98,3 +98,14 @@
     --orbit-planet: #839496;
   }
 }
+
+/* Print: the resume PDF. Light colours always, and a type scale sized for paper. */
+@media print {
+  :root {
+    --bg: #ffffff; --surface: #ffffff; --text: #073642; --text-muted: #4b6068; --border: #93a1a1; --accent: #073642;
+    --fs-sm: 8.5pt; --fs-md: 9.5pt; --fs-lg: 11pt; --fs-xl: 12pt; --fs-2xl: 16pt; --fs-3xl: 20pt;
+    --lh-body: 1.35;
+    --s1: 0.1rem; --s2: 0.2rem; --s3: 0.4rem; --s4: 0.6rem; --s5: 0.9rem; --s6: 1.2rem;
+    --logo-size: 1.25rem;
+  }
+}
