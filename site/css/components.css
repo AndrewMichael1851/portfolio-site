@@ -55,10 +55,12 @@ img { max-width: 100%; height: auto; display: block; }
 /* Each stop lights up its own orbit and planet. */
 .orrery__ring, .orrery__planet { transition: stroke var(--orbit-ease), fill var(--orbit-ease), stroke-width var(--orbit-ease); }
 body[data-stop] .orrery__planet--accent { fill: var(--orbit-planet); }
+.orrery { transition: opacity var(--orbit-ease); }
+body[data-stop] .orrery { opacity: var(--orbit-opacity-reading); }
 body[data-stop="about"] .orrery__ring--about,
 body[data-stop="experience"] .orrery__ring--experience,
 body[data-stop="projects"] .orrery__ring--projects,
-body[data-stop="contact"] .orrery__ring--contact { stroke: var(--line-art-accent); stroke-width: var(--focus-width); }
+body[data-stop="contact"] .orrery__ring--contact { stroke: var(--line-art-accent); stroke-width: var(--orbit-line-width-active); }
 body[data-stop="about"] .orrery__planet--about,
 body[data-stop="experience"] .orrery__planet--experience,
 body[data-stop="projects"] .orrery__planet--projects,
@@ -103,6 +105,7 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 .hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s3); padding: var(--s6) 0; min-height: 60vh; justify-content: center; }
 .hero__title { font-size: var(--fs-3xl); font-weight: var(--fw-regular); letter-spacing: var(--tracking-wide); }
 .hero .lead { margin: 0 auto; }
+.hero .stop__panel { align-items: center; background: var(--panel-bg-soft); }
 
 /* Line art: inline SVG drawings. Strokes only, coloured from tokens. */
 .line-art { display: block; width: 100%; height: auto; }
@@ -144,7 +147,8 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 
 /* Stops: the home page's sections, one per orbit. */
 .stop { min-height: var(--stop-min-height); display: flex; flex-direction: column; justify-content: center; gap: var(--s4); padding: var(--s6) 0; scroll-margin-top: var(--s5); }
-.stop > p, .stop > ul { max-width: var(--measure); }
+.stop__panel { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s4); margin: 0 calc(-1 * var(--s4)); background: var(--panel-bg); -webkit-backdrop-filter: var(--panel-blur); backdrop-filter: var(--panel-blur); border-radius: var(--r-card); }
+.stop__panel > p, .stop__panel > ul { max-width: var(--measure); }
 .stop__marker { display: inline-flex; align-items: center; gap: var(--s2); }
 .stop__marker::before { content: ""; width: var(--s2); height: var(--s2); border-radius: 50%; background: var(--line-art-accent); }
 
