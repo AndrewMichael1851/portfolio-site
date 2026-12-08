@@ -16,6 +16,7 @@ Plain static HTML and CSS in `site/`. No framework and no build step beyond the 
 ## Design system
 
 - `site/css/tokens.css` holds every colour, type size, space, corner, shadow and motion timing. The direction is "Deep space": a dark navy sky when the device is in dark mode, a matching daytime palette otherwise. Fonts are self-hosted in `site/fonts/` (Space Grotesk, Inter, IBM Plex Mono, all SIL Open Font License). The smallest type step is 16px, and every text colour meets WCAG AA contrast or better (body text is AAA).
+- CSS, JS and the favicon are linked with a `?v=` version stamp on every page. Bump it on all pages whenever those files change, so returning visitors get the new version.
 - `site/css/components.css` holds the base styles and the component set (orrery background, header, nav, hero, line art, card, button, tag, timeline, facts, footer). The orrery is a minimal planetary model that turns slowly behind every page and stops for people who ask their device to reduce motion.
 - `npm run build` runs `scripts/check-design.mjs`, which fails on any colour, size, space, corner, shadow, inline style or `<style>` block that does not come from the tokens. CI runs the same check on every PR.
 
