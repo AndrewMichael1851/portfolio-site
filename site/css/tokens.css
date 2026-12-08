@@ -51,6 +51,7 @@
   --line-art-width: 1.25;
   --focus-width: 3px;
   --logo-size: 2rem;
+  --portrait-size: 10rem;
   --logo-round: 8;     /* corner rounding on the logo, in its own drawing units */
   --r-control: 0.25rem;
   --r-card: 0.25rem;
@@ -59,7 +60,22 @@
   /* Background orrery. Faint enough that every text pair keeps its contrast. */
   --orbit-opacity: 0.45;
   --orbit-line-width: 1;
+  --orbit-line-width-active: 2;
   --orbit-year: 60s;      /* one turn of the third ring; the others scale from it */
+  /* Scroll journey on the home page: --p runs 0 to 1 as you scroll (set by js/orbit.js).
+     The system starts close on the sun and pulls back while turning. Other pages sit at 1. */
+  --p: 1;
+  --orbit-zoom-from: 2.4;
+  --orbit-zoom-to: 1;
+  --orbit-spin: -220deg;
+  --orbit-ease: 600ms;
+  --orbit-focus-opacity: 1;
+  --stop-min-height: 90vh;
+  /* Reading panels sit over the orrery so text never shares space with a moving line. */
+  --panel-bg: color-mix(in srgb, var(--bg) 90%, transparent);
+  --panel-blur: blur(6px);
+  --panel-bg-soft: color-mix(in srgb, var(--bg) 60%, transparent); /* hero: lets the orrery glow through */
+  --orbit-opacity-reading: 0.35; /* the orrery dims while a stop is in view */
 }
 
 /* Colour: Solarized Dark, follows the device. */

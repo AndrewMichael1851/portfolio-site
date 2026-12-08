@@ -6,10 +6,10 @@ This is a personal project, built on personal accounts. It contains nothing from
 
 ## Pages
 
-- `/` Home and About
-- `/projects/` Projects, starting with the [AEC Showbook](https://aecshowbook.com) case study at `/projects/aec-showbook/`
-- `/experience/` Experience and resume
-- `/contact/` Contact
+- `/` Home: one scrolling journey out through the orrery, with stops for About, Experience, Projects, and Contact (`site/js/orbit.js`)
+- `/projects/aec-showbook/` and `/projects/sharpspring-widget/` case studies (`/projects/` redirects to `/#projects`)
+- `/experience/` the full resume
+- `/contact/` redirects to `/#contact` (see `site/_redirects`)
 
 Plain static HTML and CSS in `site/`. No framework and no build step beyond the design check.
 

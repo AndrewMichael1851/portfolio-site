@@ -14,17 +14,23 @@
 </head>
 <body>
   <svg class="orrery" viewBox="-400 -330 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <g transform="scale(1 0.42)">
-      <path class="orrery__grid" d="M-900 0 H900 M-450 -780 L450 780 M450 -780 L-450 780"/>
-      <circle class="orrery__ring" r="60"/><circle class="orrery__ring" r="100"/><circle class="orrery__ring" r="145"/>
-      <circle class="orrery__ring" r="195"/><circle class="orrery__ring" r="270"/><circle class="orrery__ring" r="350"/>
-      <circle class="orrery__sun" r="11"/>
-      <g transform="rotate(200)"><g class="orrery__orbit orrery__orbit--1"><circle class="orrery__planet" cx="60" r="3"/></g></g>
-      <g transform="rotate(320)"><g class="orrery__orbit orrery__orbit--2"><circle class="orrery__planet" cx="100" r="4.5"/></g></g>
-      <g transform="rotate(40)"><g class="orrery__orbit orrery__orbit--3"><circle class="orrery__planet" cx="145" r="5"/></g></g>
-      <g transform="rotate(110)"><g class="orrery__orbit orrery__orbit--4"><circle class="orrery__planet orrery__planet--accent" cx="195" r="4"/></g></g>
-      <g transform="rotate(250)"><g class="orrery__orbit orrery__orbit--5"><circle class="orrery__planet" cx="270" r="9"/></g></g>
-      <g transform="rotate(160)"><g class="orrery__orbit orrery__orbit--6"><circle class="orrery__planet" cx="350" r="7"/><ellipse class="orrery__ring-band" cx="350" rx="14" ry="5"/></g></g>
+    <g class="orrery__zoom">
+      <g transform="scale(1 0.42)">
+        <g class="orrery__spin">
+          <path class="orrery__grid" d="M-900 0 H900 M-450 -780 L450 780 M450 -780 L-450 780"/>
+        </g>
+        <circle class="orrery__ring orrery__ring--about" r="60"/><circle class="orrery__ring orrery__ring--experience" r="100"/><circle class="orrery__ring orrery__ring--projects" r="145"/>
+        <circle class="orrery__ring orrery__ring--contact" r="195"/><circle class="orrery__ring" r="270"/><circle class="orrery__ring" r="350"/>
+        <circle class="orrery__sun" r="11"/>
+        <g class="orrery__spin">
+          <g transform="rotate(200)"><g class="orrery__orbit orrery__orbit--1"><circle class="orrery__planet orrery__planet--about" cx="60" r="3"/></g></g>
+          <g transform="rotate(320)"><g class="orrery__orbit orrery__orbit--2"><circle class="orrery__planet orrery__planet--experience" cx="100" r="4.5"/></g></g>
+          <g transform="rotate(40)"><g class="orrery__orbit orrery__orbit--3"><circle class="orrery__planet orrery__planet--projects" cx="145" r="5"/></g></g>
+          <g transform="rotate(110)"><g class="orrery__orbit orrery__orbit--4"><circle class="orrery__planet orrery__planet--contact orrery__planet--accent" cx="195" r="4"/></g></g>
+          <g transform="rotate(250)"><g class="orrery__orbit orrery__orbit--5"><circle class="orrery__planet" cx="270" r="9"/></g></g>
+          <g transform="rotate(160)"><g class="orrery__orbit orrery__orbit--6"><circle class="orrery__planet" cx="350" r="7"/><ellipse class="orrery__ring-band" cx="350" rx="14" ry="5"/></g></g>
+        </g>
+      </g>
     </g>
   </svg>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,10 +39,10 @@
       <a class="site-header__name" href="/"><svg class="logo" viewBox="95 90 300 300" aria-hidden="true" focusable="false"><path class="logo__a" d="M250.5 106 L382 385 L337 385 L310 337 L190 337 L163 385 L119 385 Z M250 203 L294 296 L206 296 Z"/><circle class="logo__dot" cx="361" cy="127" r="21"/></svg>Andrew Michael</a>
       <nav class="nav" aria-label="Main">
         <ul>
-          <li><a href="/">About</a></li>
-          <li><a href="/projects/">Projects</a></li>
-          <li><a href="/experience/" aria-current="page">Experience</a></li>
-          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/#about" data-stop-link="about">About</a></li>
+          <li><a href="/#experience" data-stop-link="experience" aria-current="page">Experience</a></li>
+          <li><a href="/#projects" data-stop-link="projects">Projects</a></li>
+          <li><a href="/#contact" data-stop-link="contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -47,10 +53,23 @@
       <h1>Experience</h1>
       <ol class="timeline">
         <li class="timeline__item">
-          <h2>Senior Growth Marketing Specialist</h2>
+          <h2>Senior Growth Marketing Specialist, Brand &amp; Communications</h2>
           <p class="timeline__meta">Timmons Group · Richmond, Virginia · November 2025 to present</p>
+          <p>Timmons Group is an engineering, design, and technology firm. On the Brand &amp; Communications team, my job sits where marketing, data, and tools meet: I help the firm reach the right clients, measure what works, and run marketing with less manual effort.</p>
           <ul>
-            <li>Support the communications team and the broader marketing department with detailed analytics, website management, and marketing campaign support.</li>
+            <li><strong>Website and SEO.</strong> Manage content, structure, and search performance for the company website. Run regular technical and content audits, track rankings and traffic, and turn findings into fixes.</li>
+            <li><strong>Email and automation.</strong> Build and run email campaigns and automated workflows in HubSpot, and report on results with every number tied to its source.</li>
+            <li><strong>Analytics.</strong> Set up tracking and reporting so the team can see what drives traffic, leads, and engagement, and make decisions from data instead of guesses.</li>
+            <li><strong>Client experience.</strong> Help run the firm's Net Promoter Score program, from survey design to turning feedback into action.</li>
+            <li><strong>Communications and content.</strong> Support thought leadership articles, campaigns, and social content written with the firm's subject matter experts.</li>
+            <li><strong>Project management.</strong> Coordinate marketing work across teams and tools such as monday.com and Smartsheet.</li>
+          </ul>
+          <h3>AI and marketing innovation</h3>
+          <ul>
+            <li>Member of the company's AI Committee, helping shape how the firm adopts AI safely and usefully.</li>
+            <li>Built a set of custom AI tools on Claude for the marketing team: a brand voice guide, a pre-send proofing check, a campaign results checker, and tools that turn one published piece into many social posts using only the expert's own words.</li>
+            <li>Designed the guardrails around them: AI drafts, people approve. Nothing goes out, and no system of record changes, without a human check.</li>
+            <li>Measured usage and cost for each job so the team uses the right model for the task.</li>
           </ul>
         </li>
         <li class="timeline__item">
@@ -116,7 +135,7 @@
         </ul>
         <h3>Tools</h3>
         <ul class="tag-list" aria-label="Tools">
-          <li class="tag">Google Analytics 4</li><li class="tag">Google Tag Manager</li><li class="tag">Google Ads</li><li class="tag">Looker Studio</li><li class="tag">Power BI</li><li class="tag">Ahrefs</li><li class="tag">WordPress</li><li class="tag">HubSpot</li><li class="tag">SharpSpring</li><li class="tag">Bloomreach</li><li class="tag">Adobe Creative Cloud</li>
+          <li class="tag">Google Analytics 4</li><li class="tag">Google Tag Manager</li><li class="tag">Google Ads</li><li class="tag">Looker Studio</li><li class="tag">Power BI</li><li class="tag">Ahrefs</li><li class="tag">WordPress</li><li class="tag">HubSpot</li><li class="tag">SharpSpring</li><li class="tag">Bloomreach</li><li class="tag">Screaming Frog</li><li class="tag">monday.com</li><li class="tag">Smartsheet</li><li class="tag">Microsoft 365</li><li class="tag">Claude</li><li class="tag">Python</li><li class="tag">Adobe Creative Cloud</li>
         </ul>
       </section>
     </div>
