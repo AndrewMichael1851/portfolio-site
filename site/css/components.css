@@ -111,7 +111,7 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 /* Hero: the name on the left, the orrery to the right. */
 .hero { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); padding: var(--s6) 0 var(--s7); min-height: 70vh; justify-content: center; }
 .hero__title { font-size: var(--fs-3xl); font-weight: var(--fw-medium); letter-spacing: var(--tracking-display); }
-.hero .stop__panel { align-items: flex-start; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; max-width: var(--measure); }
+.hero .stop__panel { align-items: flex-start; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; max-width: var(--hero-width); }
 
 /* Data rule: a thin strip of facts under the name, like a line of mission data. */
 .data-rule { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); padding: var(--s2) 0; border-top: var(--line) solid var(--border); border-bottom: var(--line) solid var(--border); font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-muted); }
@@ -122,7 +122,7 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 .highlights > div { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s3) var(--s4); border-radius: var(--r-card); background: var(--surface); border: var(--line) solid var(--border); }
 .highlights dt { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--text); }
 .highlights dd { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
-.highlights__note { font-size: var(--fs-sm); color: var(--text-muted); }
+.highlights .highlights__source { margin-top: var(--s2); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--accent); }
 
 /* Line art: inline SVG drawings. Strokes only, coloured from tokens. */
 .line-art { display: block; width: 100%; height: auto; }
