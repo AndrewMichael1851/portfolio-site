@@ -1,0 +1,22 @@
+// Cloudflare Workers deploy config: serves the static site in ./site as assets.
+// Copied from the AEC Showbook setup. Build: npm run build   Deploy: npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "andrewmichael1851-portfolio",
+  "compatibility_date": "2026-12-01",
+  // Keep the public *.workers.dev URL and per-branch preview URLs on after every deploy.
+  "workers_dev": true,
+  "preview_urls": true,
+  // Custom domains (registered on Cloudflare in the same account). Deploys create the DNS records and certificates.
+  "routes": [
+    { "pattern": "andrewmichael1851.com", "custom_domain": true },
+    { "pattern": "www.andrewmichael1851.com", "custom_domain": true }
+  ],
+  // Required by `npx wrangler preview`, which Cloudflare runs for non-production branches (PR previews).
+  "previews": {},
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
