@@ -77,6 +77,8 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 /* Project card badges: a small orbit for each project. */
 .card__badge-row { display: flex; align-items: center; gap: var(--s3); }
 .card__badge { width: var(--badge-size); height: auto; overflow: visible; }
+.card__badge--wide { width: 100%; overflow: hidden; }
+.badge__glow { fill: var(--accent); opacity: 0.22; }
 .badge__ring { fill: none; stroke: var(--orbit-line); stroke-width: var(--line); vector-effect: non-scaling-stroke; }
 .badge__sun { fill: var(--orbit-sun); }
 .badge__planet { fill: var(--accent); }
