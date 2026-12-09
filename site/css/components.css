@@ -277,7 +277,9 @@ body.is-over-orrery { cursor: pointer; }
 
 /* Timeline (experience) */
 .timeline { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s5); }
-.timeline__item { display: flex; flex-direction: column; gap: var(--s2); border-left: var(--line) solid var(--border); padding-left: var(--s4); }
+.timeline__item { display: flex; flex-direction: column; gap: var(--s2); background: var(--surface); border: var(--line) solid var(--border); border-radius: var(--r-card); padding: var(--s4); box-shadow: var(--shadow); }
+.timeline__item .card__badge-row { margin-bottom: var(--s2); max-width: var(--timeline-badge); }
+.timeline__item .tag-list { margin-top: var(--s3); padding-left: 0; flex-direction: row; }
 .timeline__item h2 { font-size: var(--fs-xl); }
 .timeline__meta { font-size: var(--fs-sm); color: var(--text-muted); }
 .timeline__item > p { max-width: var(--measure); }

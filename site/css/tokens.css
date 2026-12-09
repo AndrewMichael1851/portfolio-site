@@ -117,6 +117,7 @@
   --comet: var(--accent);
   --tip-bg: var(--raised);
   --badge-size: 5rem;
+  --timeline-badge: 22rem;
   --badge-band: 1.5;
   --id-planet: 3rem;
   --marker-planet: 2rem;
