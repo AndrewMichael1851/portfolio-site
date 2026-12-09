@@ -119,6 +119,9 @@
   --badge-size: 5rem;
   --badge-band: 1.5;
   --id-planet: 3rem;
+  --marker-planet: 2rem;
+  --footer-horizon-height: 3rem;
+  --warp-time: 380ms;
   --id-planet-sm: 1.75rem;
   --id-warp-height: 14rem;
   --id-404-width: 36rem;
