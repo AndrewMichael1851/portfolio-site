@@ -160,6 +160,15 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
   .lost__drift, .warp.is-on .warp__stars { animation: none; }
 }
 
+/* Test only: experience as one orbit, and moons on the stats. */
+.career__arc { display: block; width: 100%; height: auto; overflow: visible; }
+.career__glow { fill: var(--accent); opacity: 0.18; }
+.career { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--s3); }
+.career li { display: flex; flex-direction: column; gap: var(--s1); font-size: var(--fs-sm); }
+.career .is-current strong { color: var(--accent); }
+.stat-with-moon { display: flex; align-items: center; gap: var(--s2); }
+.stat-orbit { width: var(--id-planet); height: auto; overflow: visible; }
+
 /* Motion test: clickable planets and sun, parallax, shooting stars, the comet marker, reveals, and counting stats. */
 .orrery__stars { translate: calc(var(--px, 0) * var(--parallax-stars)) calc(var(--py, 0) * var(--parallax-stars)); transition: translate var(--parallax-ease) ease-out; }
 .orrery__zoom { translate: calc(var(--px, 0) * var(--parallax-system)) calc(var(--py, 0) * var(--parallax-system)); transition: translate var(--parallax-ease) ease-out; }

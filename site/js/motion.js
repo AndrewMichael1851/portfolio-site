@@ -179,6 +179,7 @@
       const text = dt.textContent.trim()
       const m = text.match(/^(\D*)(\d+)(.*)$/)
       if (!m) return
+      const orbit = dt.querySelector('svg')
       dt.textContent = ''
       const live = document.createElement('span')
       live.setAttribute('aria-hidden', 'true')
@@ -191,6 +192,7 @@
       said.className = 'visually-hidden'
       said.textContent = text
       dt.append(live, said)
+      if (orbit) dt.append(orbit)
       countIn.observe(dt)
     })
   }
