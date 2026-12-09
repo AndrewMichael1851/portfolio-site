@@ -97,6 +97,21 @@
   --panel-blur-phone: blur(1.5px);
   --panel-bg-soft: color-mix(in srgb, var(--bg) 55%, transparent);
   --orbit-opacity-reading: 0.45; /* the orrery dims while a stop or an inner page is being read */
+
+  /* Motion (test). All of it is skipped when the device asks for reduced motion. */
+  --shadow-glow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 24px color-mix(in srgb, var(--accent) 45%, transparent);
+  --motion-quick: 200ms;
+  --motion-reveal: 700ms;
+  --reveal-rise: 1.5rem;
+  --arrow-nudge: 0.25rem;
+  --parallax-stars: 10px;
+  --parallax-system: 22px;
+  --parallax-ease: 900ms;
+  --meteor-length: 9rem;
+  --meteor-trail: color-mix(in srgb, var(--star) 85%, transparent);
+  --meteor-time: 1100ms;
+  --comet: var(--accent);
+  --tip-bg: var(--raised);
 }
 
 /* Wide screens: the system moves right of the text, so reading panels can go clear. */

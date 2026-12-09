@@ -73,8 +73,35 @@ body[data-stop="experience"] .orrery__planet--experience,
 body[data-stop="projects"] .orrery__planet--projects,
 body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent); }
 
+
+/* Motion test: clickable planets and sun, parallax, shooting stars, the comet marker, reveals, and counting stats. */
+.orrery__stars { translate: calc(var(--px, 0) * var(--parallax-stars)) calc(var(--py, 0) * var(--parallax-stars)); transition: translate var(--parallax-ease) ease-out; }
+.orrery__zoom { translate: calc(var(--px, 0) * var(--parallax-system)) calc(var(--py, 0) * var(--parallax-system)); transition: translate var(--parallax-ease) ease-out; }
+.orrery__planet--about, .orrery__planet--experience, .orrery__planet--projects, .orrery__planet--contact, .orrery__sun { transition: r var(--motion-quick), fill var(--orbit-ease); }
+body.is-over-orrery { cursor: pointer; }
+.orrery__planet.is-hover { fill: var(--accent); }
+.orrery__sun.is-hover { fill: var(--accent); }
+.orrery__comet-tail { fill: none; stroke: var(--comet); stroke-width: 2; stroke-linecap: round; opacity: 0.55; }
+.orrery__comet-head { fill: var(--comet); }
+.orrery__comet-glow { fill: var(--comet); opacity: 0.25; }
+.planet-tip { position: fixed; z-index: 5; pointer-events: none; padding: var(--s1) var(--s3); background: var(--tip-bg); color: var(--text); border: var(--line) solid var(--border); border-radius: var(--r-control); font-family: var(--font-mono); font-size: var(--fs-sm); letter-spacing: var(--tracking-wide); text-transform: uppercase; opacity: 0; transition: opacity var(--motion-quick); }
+.planet-tip.is-shown { opacity: 1; }
+.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.meteor { position: absolute; top: var(--y); left: var(--x); width: var(--meteor-length); height: var(--line); background: linear-gradient(90deg, var(--meteor-trail), transparent); transform-origin: 0 50%; rotate: var(--angle); opacity: 0; animation: meteor var(--meteor-time) ease-out forwards; }
+@keyframes meteor { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 1; } 100% { opacity: 0; translate: calc(-1 * var(--travel)) calc(var(--travel) * 0.45); } }
+.motion .reveal { opacity: 0; translate: 0 var(--reveal-rise); transition: opacity var(--motion-reveal) ease-out, translate var(--motion-reveal) ease-out; }
+.motion .reveal.is-in { opacity: 1; translate: 0 0; }
+.motion .card.reveal:nth-child(2) { transition-delay: 90ms; }
+.motion .card.reveal:nth-child(3) { transition-delay: 180ms; }
+.motion .card.reveal:nth-child(4) { transition-delay: 270ms; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 @media (prefers-reduced-motion: reduce) {
   .orrery__orbit { animation: none; }
+  .orrery__stars, .orrery__zoom { translate: none; transition: none; }
+  .sky { display: none; }
+  .button, .button::after, .planet-tip { transition: none; }
+  .button:hover::after, .button:focus-visible::after { translate: none; }
   .orrery__zoom, .orrery__spin { transform: none; }
   .orrery__ring, .orrery__planet, .orrery__glow, .orrery { transition: none; }
 }
@@ -144,7 +171,11 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 
 /* Buttons: pills, at least 48px tall. */
 .button { display: inline-flex; align-items: center; min-height: var(--control-height); background: var(--accent); color: var(--accent-text); padding: 0 var(--s4); border: var(--line) solid var(--accent); border-radius: var(--r-control); font-size: var(--fs-sm); font-weight: var(--fw-bold); text-decoration: none; }
-.button:hover { text-decoration: underline; }
+.button { gap: var(--s2); transition: box-shadow var(--motion-quick), background-color var(--motion-quick), border-color var(--motion-quick); }
+.button::after { content: "\2192"; display: inline-block; transition: translate var(--motion-quick); }
+.button:hover, .button:focus-visible { box-shadow: var(--shadow-glow); }
+.button:hover::after, .button:focus-visible::after { translate: var(--arrow-nudge) 0; }
+.button--quiet:hover { border-color: var(--accent); }
 .button--quiet { background: transparent; color: var(--text); border-color: var(--border); }
 .button-row { display: flex; flex-wrap: wrap; gap: var(--s3); }
 
@@ -201,7 +232,7 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 
 /* Print: a plain paper copy. No orrery or navigation. */
 @media print {
-  .orrery, .skip-link, .site-header .nav, .site-footer, .button-row { display: none; }
+  .orrery, .sky, .planet-tip, .skip-link, .site-header .nav, .site-footer, .button-row { display: none; }
   body { background: var(--bg); }
   .page { padding: 0; }
   .page > .stack { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; margin: 0; }
