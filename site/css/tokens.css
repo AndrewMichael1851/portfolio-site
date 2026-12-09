@@ -112,6 +112,9 @@
   --meteor-time: 1100ms;
   --comet: var(--accent);
   --tip-bg: var(--raised);
+  --header-bg: color-mix(in srgb, var(--bg) 85%, transparent);
+  --panel-blur-header: blur(8px);
+  --motion-header: 250ms;
 }
 
 /* Wide screens: the system moves right of the text, so reading panels can go clear. */

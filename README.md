@@ -7,7 +7,7 @@ This is a personal project, built on personal accounts. It contains nothing from
 ## Pages
 
 - `/` Home: one scrolling journey out through the orrery, with stops for About, Experience, Projects, and Contact (`site/js/orbit.js`)
-- `/projects/aec-showbook/` and `/projects/sharpspring-widget/` case studies (`/projects/` redirects to `/#projects`)
+- `/projects/aec-showbook/` and `/projects/ai-marketing/` case studies (`/projects/` redirects to `/#projects`)
 - `/experience/` the full resume
 - `/contact/` redirects to `/#contact` (see `site/_redirects`)
 

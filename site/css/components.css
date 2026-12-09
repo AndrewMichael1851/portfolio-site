@@ -100,7 +100,7 @@ body.is-over-orrery { cursor: pointer; }
   .orrery__orbit { animation: none; }
   .orrery__stars, .orrery__zoom { translate: none; transition: none; }
   .sky { display: none; }
-  .button, .button::after, .planet-tip { transition: none; }
+  .button, .button::after, .planet-tip, .site-header { transition: none; }
   .button:hover::after, .button:focus-visible::after { translate: none; }
   .orrery__zoom, .orrery__spin { transform: none; }
   .orrery__ring, .orrery__planet, .orrery__glow, .orrery { transition: none; }
@@ -111,6 +111,9 @@ body.is-over-orrery { cursor: pointer; }
 .skip-link:focus { top: var(--s3); }
 
 /* Header and nav */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--header-bg); -webkit-backdrop-filter: var(--panel-blur-header); backdrop-filter: var(--panel-blur-header); transition: translate var(--motion-header); }
+.site-header.is-hidden { translate: 0 -100%; }
+.site-header.is-hidden:focus-within { translate: none; }
 .site-header__inner { max-width: var(--page); margin: 0 auto; padding: var(--s4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
 .site-header__name { display: inline-flex; align-items: center; gap: var(--s3); font-family: var(--font-display); font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--text); text-decoration: none; }
 .nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
@@ -166,6 +169,7 @@ body.is-over-orrery { cursor: pointer; }
 .card-grid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
 .card { background: var(--surface); border: var(--line) solid var(--border); border-radius: var(--r-card); padding: var(--s4); display: flex; flex-direction: column; gap: var(--s3); box-shadow: var(--shadow); }
 .card h3 { font-size: var(--fs-lg); }
+.card__kicker { font-family: var(--font-mono); font-size: var(--fs-sm); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--accent); }
 .card__title a { color: var(--text); text-decoration: none; }
 .card__title a:hover { text-decoration: underline; }
 
@@ -202,7 +206,7 @@ body.is-over-orrery { cursor: pointer; }
 .contact-list a { font-size: var(--fs-lg); }
 
 /* Stops: the home page's sections, one per orbit. */
-.stop { min-height: var(--stop-min-height); display: flex; flex-direction: column; justify-content: center; gap: var(--s4); padding: var(--s6) 0; scroll-margin-top: var(--s5); }
+.stop { min-height: var(--stop-min-height); display: flex; flex-direction: column; justify-content: center; gap: var(--s4); padding: var(--s6) 0; scroll-margin-top: var(--s7); }
 .stop__panel { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s4); margin: 0 calc(-1 * var(--s4)); background: var(--panel-bg); -webkit-backdrop-filter: var(--panel-blur); backdrop-filter: var(--panel-blur); border-radius: var(--r-card); }
 .stop__panel > p, .stop__panel > ul { max-width: var(--measure); }
 /* Inner pages read on one panel, the same as the home stops. */
@@ -220,6 +224,7 @@ body.is-over-orrery { cursor: pointer; }
 .roles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s3); max-width: var(--measure); }
 .roles li { display: flex; flex-direction: column; border-left: var(--line) solid var(--border); padding-left: var(--s3); }
 .roles strong { font-weight: var(--fw-bold); }
+.roles .muted { font-size: var(--fs-sm); }
 
 /* Placeholder: marks content still to come. Remove each one as real content lands. */
 .placeholder { border: var(--line) dashed var(--border); border-radius: var(--r-card); padding: var(--s3) var(--s4); color: var(--text-muted); }
@@ -236,6 +241,7 @@ body.is-over-orrery { cursor: pointer; }
   body { background: var(--bg); }
   .page { padding: 0; }
   .page > .stack { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; margin: 0; }
+  .site-header { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .site-header__inner { padding: 0 0 var(--s3); }
   .timeline { gap: var(--s4); }
   h2, h3, .timeline__meta { break-after: avoid; }
