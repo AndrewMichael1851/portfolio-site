@@ -74,6 +74,14 @@ body[data-stop="projects"] .orrery__planet--projects,
 body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent); }
 
 
+/* Project card badges: a small orbit for each project. */
+.card__badge-row { display: flex; align-items: center; gap: var(--s3); }
+.card__badge { width: var(--badge-size); height: auto; overflow: visible; }
+.badge__ring { fill: none; stroke: var(--orbit-line); stroke-width: var(--line); vector-effect: non-scaling-stroke; }
+.badge__sun { fill: var(--orbit-sun); }
+.badge__planet { fill: var(--accent); }
+.badge__moon { fill: var(--text-muted); }
+
 /* Motion test: clickable planets and sun, parallax, shooting stars, the comet marker, reveals, and counting stats. */
 .orrery__stars { translate: calc(var(--px, 0) * var(--parallax-stars)) calc(var(--py, 0) * var(--parallax-stars)); transition: translate var(--parallax-ease) ease-out; }
 .orrery__zoom { translate: calc(var(--px, 0) * var(--parallax-system)) calc(var(--py, 0) * var(--parallax-system)); transition: translate var(--parallax-ease) ease-out; }

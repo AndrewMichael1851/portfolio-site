@@ -112,6 +112,7 @@
   --meteor-time: 1100ms;
   --comet: var(--accent);
   --tip-bg: var(--raised);
+  --badge-size: 5rem;
   --header-bg: color-mix(in srgb, var(--bg) 85%, transparent);
   --panel-blur-header: blur(8px);
   --motion-header: 250ms;
