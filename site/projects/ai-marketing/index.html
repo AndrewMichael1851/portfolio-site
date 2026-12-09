@@ -18,13 +18,13 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AI in marketing, with guardrails: a case study by Andrew Michael, with a ringed planet over a horizon.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.svg?v=202612090445" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=202612091630" type="image/svg+xml">
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/tokens.css?v=202612090445">
-  <link rel="stylesheet" href="/css/components.css?v=202612090445">
-  <script src="/js/header.js?v=202612090445" defer></script>
-  <script src="/js/site-motion.js?v=202612090445" defer></script>
+  <link rel="stylesheet" href="/css/tokens.css?v=202612091630">
+  <link rel="stylesheet" href="/css/components.css?v=202612091630">
+  <script src="/js/header.js?v=202612091630" defer></script>
+  <script src="/js/site-motion.js?v=202612091630" defer></script>
 </head>
 <body>
   <svg class="orrery" viewBox="-400 -330 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -57,7 +57,7 @@
         <ul>
           <li><a href="/#about" data-stop-link="about">About</a></li>
           <li><a href="/#experience" data-stop-link="experience">Experience</a></li>
-          <li><a href="/#projects" data-stop-link="projects" aria-current="page">Projects</a></li>
+          <li><a href="/projects/" aria-current="page">Projects</a></li>
           <li><a href="/#contact" data-stop-link="contact">Contact</a></li>
         </ul>
       </nav>
@@ -65,13 +65,13 @@
   </header>
   <main id="main" class="page">
     <article class="stack">
-      <p class="eyebrow"><a href="/#projects">Projects</a> · Case study</p>
+      <p class="eyebrow"><a href="/projects/">Projects</a> · Case study</p>
       <h1>AI in marketing, with guardrails</h1>
       <p class="lead">How I'm bringing AI into marketing at an engineering firm of more than 1,000 people: carefully, measurably, and with people still in charge.</p>
       <dl class="facts">
         <div><dt>Role</dt><dd>Lead and subject matter expert</dd></div>
         <div><dt>Where</dt><dd>Timmons Group, 2025 to present</dd></div>
-        <div><dt>Tools</dt><dd>Claude, custom skills, and scheduled assistants</dd></div>
+        <div><dt>Tools</dt><dd>Claude, Claude Code, custom skills, scheduled assistants, and MCP connectors</dd></div>
       </dl>
       <section class="section" aria-labelledby="problem">
         <h2 id="problem">The problem</h2>
@@ -82,21 +82,23 @@
         <h2 id="approach">What I did</h2>
         <ul>
           <li><strong>Proposed a governance model.</strong> I put forward a plan for how the firm should adopt AI, and in October 2026 I joined the Shared Services AI Committee to help carry it out.</li>
-          <li><strong>Built an AI marketing operations system.</strong> Scheduled planning runs keep the team's priorities current, a read-only email assistant sorts and summarizes, and guardrails limit what any automated job is allowed to do.</li>
-          <li><strong>Built 11 custom Claude skills.</strong> They cover everyday marketing work like brand voice, proofreading, and campaign debriefs. I maintain them as the team's needs change.</li>
-          <li><strong>Tested before trusting.</strong> The email assistant had to pass a prompt-injection test before it went live. Each new tool is measured against doing the same work without it.</li>
+          <li><strong>Built custom Claude skills, and measured them.</strong> They cover everyday marketing work like brand voice, thought leadership structure, proofreading, social posts, and campaign debriefs. Each one has trigger tests, and all of them pass. I keep them in version control and update them as the team's needs change.</li>
+          <li><strong>Tested before trusting.</strong> For the proofreading skill, I planted errors in drafts and measured what the AI caught with and without the skill. The results also decided which model runs it.</li>
+          <li><strong>Built guardrails into the tools.</strong> Automated jobs can read email but not send, move, or delete it. The email reader had to pass a planted prompt-injection test before it went live. A writing check flags machine-sounding phrases, and a file guard blocks risky changes, like overwriting a document with no same-day backup.</li>
+          <li><strong>Built an AI operations system.</strong> Scheduled runs plan my day, prep stand-ups, and draft a weekly review. Every change they propose is shown to me first and saved only after I approve it.</li>
+          <li><strong>Researched before building.</strong> I ran a structured study of where Claude could help the team, scanned more than 1,000 public projects for ideas, and had a second model review the findings independently before anything got built.</li>
+          <li><strong>Tested AI with outside partners.</strong> I ran a test with our web developer on whether Claude could load website content straight into WordPress. It worked in a sandbox, and the developer added it to their options.</li>
           <li><strong>Trained people.</strong> I run Claude training for project managers and my own team, so the tools get used well, not just used.</li>
         </ul>
       </section>
       <section class="section" aria-labelledby="outcome">
         <h2 id="outcome">Outcome</h2>
         <dl class="highlights" aria-label="Results">
-          <div><dt>11</dt><dd>custom Claude skills built and maintained for the marketing team</dd><dd class="highlights__source">Timmons Group, 2025 to 2026</dd></div>
+          <div><dt>92%</dt><dd>of planted errors caught by AI proofreading with my custom skill, up from 76% without it</dd><dd class="highlights__source">Timmons Group, 2026</dd></div>
+          <div><dt>10+</dt><dd>AI and digital innovation training sessions hosted</dd><dd class="highlights__source">Timmons Group, 2026</dd></div>
         </dl>
-        <ul>
-          <li>The campaign debrief tool checks every number against its source. It has already caught a wrong figure before it went out.</li>
-          <li>I've become the firm's go-to person for AI, especially in marketing.</li>
-        </ul>
+        <p>The campaign debrief tool checks every number against its source. It has already caught a wrong figure before it went out.</p>
+        <p>I've become the firm's go-to person for AI, especially in marketing.</p>
         <p class="muted">The tools and data belong to Timmons Group, so this page stays general.</p>
       </section>
     </article>

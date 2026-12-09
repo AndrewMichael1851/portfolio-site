@@ -18,13 +18,13 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A design system that people and AI both use: a case study by Andrew Michael, with an ice planet over a horizon.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.svg?v=202612090445" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=202612091630" type="image/svg+xml">
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/tokens.css?v=202612090445">
-  <link rel="stylesheet" href="/css/components.css?v=202612090445">
-  <script src="/js/header.js?v=202612090445" defer></script>
-  <script src="/js/site-motion.js?v=202612090445" defer></script>
+  <link rel="stylesheet" href="/css/tokens.css?v=202612091630">
+  <link rel="stylesheet" href="/css/components.css?v=202612091630">
+  <script src="/js/header.js?v=202612091630" defer></script>
+  <script src="/js/site-motion.js?v=202612091630" defer></script>
 </head>
 <body>
   <svg class="orrery" viewBox="-400 -330 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -57,7 +57,7 @@
         <ul>
           <li><a href="/#about" data-stop-link="about">About</a></li>
           <li><a href="/#experience" data-stop-link="experience">Experience</a></li>
-          <li><a href="/#projects" data-stop-link="projects" aria-current="page">Projects</a></li>
+          <li><a href="/projects/" aria-current="page">Projects</a></li>
           <li><a href="/#contact" data-stop-link="contact">Contact</a></li>
         </ul>
       </nav>
@@ -65,11 +65,11 @@
   </header>
   <main id="main" class="page">
     <article class="stack">
-      <p class="eyebrow"><a href="/#projects">Projects</a> · Case study</p>
+      <p class="eyebrow"><a href="/projects/">Projects</a> · Case study</p>
       <h1>A design system that people and AI both use</h1>
       <p class="lead">How I moved a marketing team's brand out of scattered files and into one versioned design system, so drafts from people and from Claude start on brand.</p>
       <dl class="facts">
-        <div><dt>Role</dt><dd>Design and build</dd></div>
+        <div><dt>Role</dt><dd>Design, build, and governance</dd></div>
         <div><dt>Where</dt><dd>Timmons Group, 2026</dd></div>
         <div><dt>Tools</dt><dd>Claude Design, GitHub, Claude, MCP, and a digital asset library</dd></div>
       </dl>
@@ -81,12 +81,14 @@
       <section class="section" aria-labelledby="approach">
         <h2 id="approach">What I did</h2>
         <ul>
-          <li><strong>Moved the brand into a versioned repository.</strong> Between September and October 2026, I took the design system out of a standalone Claude Design project and into GitHub, so every change has a history and a review.</li>
+          <li><strong>Moved the brand into a versioned repository.</strong> Between September and October 2026, I took the design system out of a standalone Claude Design project and into GitHub, so every change has a history.</li>
+          <li><strong>Set up review before release.</strong> Every change goes through a pull request that one of three approvers must sign off before it ships. Releases are numbered, and one source feeds both of the firm's Claude accounts.</li>
           <li><strong>Built the parts.</strong> 26 components, 65 color tokens, 72 icons, 22 templates (including a 35-slide deck), 25 guideline cards, and a brand guide.</li>
           <li><strong>Connected it to Claude.</strong> The system syncs to two Claude workspaces, so the team's AI drafts start from the real components instead of guesses.</li>
           <li><strong>Wrote rules for AI-made graphics.</strong> Ten rules for rebuilding infographics that clients or tools made with AI as on-brand proposal pages: keep the content, and rebuild the look from the system.</li>
-          <li><strong>Connected it to the asset library.</strong> Through an MCP server, the design system pulls brand-approved images automatically, using custom metadata that is also applied automatically. Content, images, icons, and designs now connect without someone hunting for files.</li>
+          <li><strong>Connected it to the asset library, safely.</strong> Through an MCP connector, the design system pulls brand-approved images from about 1,300 approved photos and brand files, matched by custom metadata that is applied automatically. Content, images, icons, and designs now connect without someone hunting for files. The connection uses a read-only account, so the AI can find and use images but can't edit them or their tags.</li>
           <li><strong>Cleaned up the asset library with AI, carefully.</strong> Using the library's Claude connector, I tagged 410 headshots and removed 301 wrong tags in November 2026, and checked every change before it was saved. Over two months I ran 251 metadata batch jobs.</li>
+          <li><strong>Wrote a one-page usage guide.</strong> It sets out who owns what: marketing pieces go through the brand team, and technical project graphics are led by the project's experts. The tiebreaker is simple. If an outside audience will judge the firm by it, treat it as marketing.</li>
         </ul>
       </section>
       <section class="section" aria-labelledby="outcome">
@@ -95,11 +97,12 @@
           <div><dt>26</dt><dd>components, with 72 icons and 22 templates, in one versioned system</dd><dd class="highlights__source">Timmons Group, 2026</dd></div>
           <div><dt>410</dt><dd>headshots tagged, and 301 wrong tags removed, each one checked by hand</dd><dd class="highlights__source">Timmons Group, November 2026</dd></div>
         </dl>
+        <p>Version 0.2.4 went live on the firm's main Claude account in November 2026. My manager asked the whole team to send me their feedback.</p>
         <p>The team, and the AI tools it uses, now have one source to build from instead of whichever file was closest.</p>
       </section>
       <section class="section" aria-labelledby="next">
         <h2 id="next">What's next</h2>
-        <p>The team is adding more templates and expanding the automation, so more of the path from a draft to a finished, on-brand piece runs on its own.</p>
+        <p>The team is adding more templates. I've proposed locked one-pager templates that Claude can fill in bulk from project and resume details, so more of the path from a draft to a finished, on-brand piece runs on its own.</p>
         <p class="muted">The brand, fonts, and templates belong to Timmons Group, so this page describes the system without showing it.</p>
       </section>
     </article>
