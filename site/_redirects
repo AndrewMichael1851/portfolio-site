@@ -1,6 +1,3 @@
-# Contact lives as a stop on the home page.
-/contact /#contact 301
-/contact/ /#contact 301
 # Retired case study.
 /projects/sharpspring-widget /projects/ 301
 /projects/sharpspring-widget/ /projects/ 301
