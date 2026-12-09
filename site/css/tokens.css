@@ -59,6 +59,7 @@
 
   /* Layout, lines, corners, shadow. */
   --measure: 42rem;
+  --stat-card-width: min(75vw, 16rem); /* about three cards show in the hero, with the next one peeking in */
   --hero-width: 52rem; /* room for three stat cards beside the orrery */
   --page: 72rem;
   --line: 1px;
