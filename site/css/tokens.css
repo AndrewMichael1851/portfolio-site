@@ -66,6 +66,7 @@
   --stat-card-width: min(75vw, 16rem); /* about three cards show in the hero, with the next one peeking in */
   --hero-width: 52rem; /* room for three stat cards beside the orrery */
   --page: 72rem;
+  --reading-column: 48rem; /* inner pages on wide screens */
   --line: 1px;
   --line-art-width: 1.25;
   --focus-width: 3px;
