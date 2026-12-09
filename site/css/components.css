@@ -225,6 +225,8 @@ body.is-over-orrery { cursor: pointer; }
 .button--quiet:hover { border-color: var(--accent); }
 .button--quiet { background: transparent; color: var(--text); border-color: var(--border); }
 .button-row { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.card-grid--featured { grid-template-columns: 1fr; max-width: var(--measure); }
+.projects-cta { display: flex; flex-direction: column; gap: var(--s3); margin-top: var(--s4); max-width: var(--measure); }
 
 /* Tags */
 .tag-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
