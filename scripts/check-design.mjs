@@ -27,7 +27,7 @@ const rules = [
   { prop: /^line-height$/, bad: (v) => !/^var\(--lh-[a-z]+\)$|^inherit$/.test(v), why: 'line height not from tokens' },
   { prop: /^(margin|padding|gap|row-gap|column-gap|top|left|right|bottom)(-(top|bottom|left|right|inline|block))?$/, bad: (v) => rawLength.test(stripVars(v)), why: 'spacing not from --s1..--s6' },
   { prop: /^border-radius$/, bad: (v) => !/^(0|50%|var\(--r-[a-z]+\)|inherit)$/.test(v), why: 'corner not from --r-control/--r-card' },
-  { prop: /^box-shadow$/, bad: (v) => !/^(none|var\(--shadow\))$/.test(v), why: 'shadow other than --shadow' },
+  { prop: /^box-shadow$/, bad: (v) => !/^(none|var\(--shadow(-glow)?\))$/.test(v), why: 'shadow other than --shadow or --shadow-glow' },
 ]
 
 const problems = []
