@@ -18,13 +18,13 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AEC Showbook: a case study by Andrew Michael, with a small orange planet over a horizon.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.svg?v=202612092100" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=202612092215" type="image/svg+xml">
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/tokens.css?v=202612092100">
-  <link rel="stylesheet" href="/css/components.css?v=202612092100">
-  <script src="/js/header.js?v=202612092100" defer></script>
-  <script src="/js/site-motion.js?v=202612092100" defer></script>
+  <link rel="stylesheet" href="/css/tokens.css?v=202612092215">
+  <link rel="stylesheet" href="/css/components.css?v=202612092215">
+  <script src="/js/header.js?v=202612092215" defer></script>
+  <script src="/js/site-motion.js?v=202612092215" defer></script>
 </head>
 <body>
   <svg class="orrery" viewBox="-400 -330 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -68,6 +68,10 @@
       <p class="eyebrow"><a href="/projects/">Projects</a> · Case study</p>
       <h1>AEC Showbook</h1>
       <p class="lead">Conferences, in your pocket. An offline-first web app for business development staff and project managers at design and engineering firms.</p>
+      <div class="result">
+        <p class="result__label">Result</p>
+        <p class="result__text">Contacts captured on the show floor export straight into Vantagepoint and HubSpot, with no retyping.</p>
+      </div>
       <div class="button-row">
         <a class="button" href="https://aecshowbook.com">Visit aecshowbook.com</a>
       </div>
@@ -76,6 +80,15 @@
         <div><dt>Platform</dt><dd>Installable web app, iPhone and Android</dd></div>
         <div><dt>Stack</dt><dd>React, TypeScript, IndexedDB, Cloudflare Workers</dd></div>
       </dl>
+      <figure class="screens">
+        <ul class="screens__list">
+          <li><img src="/img/showbook/workspace.webp" width="585" height="996" loading="lazy" decoding="async" alt="A conference workspace with buttons to scan a badge, show my QR code, scan a business card, or add a contact"></li>
+          <li><img src="/img/showbook/contacts.webp" width="585" height="996" loading="lazy" decoding="async" alt="The contacts list for a conference, with hot and follow-up tags"></li>
+          <li><img src="/img/showbook/qr.webp" width="585" height="996" loading="lazy" decoding="async" alt="A full-screen digital business card shown as a QR code"></li>
+          <li><img src="/img/showbook/report.webp" width="585" height="996" loading="lazy" decoding="async" alt="The show report, ready to share or print, with counts of contacts met and follow-ups"></li>
+        </ul>
+        <figcaption>Show day in AEC Showbook: the event workspace, contacts met, a digital business card, and the show report. Screens use made-up demo data.</figcaption>
+      </figure>
       <section class="section" aria-labelledby="problem">
         <h2 id="problem">The problem</h2>
         <p>Every conference ends the same way: scattered notes, a stack of paper business cards, and a spreadsheet someone has to clean up before anything reaches the CRM. Leads go cold while the data is retyped.</p>
@@ -94,12 +107,27 @@
         <h2 id="choices">Design choices</h2>
         <p>Everything stays on the phone. There's no backend and no sign-in, so it works on a convention floor with no signal and never holds anyone else's data. It installs to the home screen and is laid out for one-handed use.</p>
       </section>
+      <aside class="case-end" aria-label="What's next">
+        <div class="case-end__item">
+          <p class="case-end__label">Next case study</p>
+          <a class="case-end__link" href="/projects/ai-marketing/">AI in marketing, with guardrails<span class="case-end__arrow" aria-hidden="true"> →</span></a>
+        </div>
+        <div class="case-end__item">
+          <p class="case-end__label">Work together</p>
+          <p>Want to talk about work like this? I'd like to hear from you.</p>
+          <div class="button-row"><a class="button" href="/contact/">Get in touch</a></div>
+        </div>
+      </aside>
     </article>
   </main>
   <footer class="site-footer">
     <svg class="footer-horizon" viewBox="0 0 1000 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><clipPath id="footer-sky"><rect width="1000" height="50"/></clipPath></defs><g clip-path="url(#footer-sky)"><circle class="footer-horizon__glow" cx="780" cy="50" r="18"/><circle class="footer-horizon__sun" cx="780" cy="50" r="9"/></g><line class="footer-horizon__line" x1="0" y1="50" x2="1000" y2="50"/></svg>
     <div class="site-footer__inner">
       <p>© 2026 Andrew Michael · Richmond, Virginia</p>
+      <ul class="site-footer__links">
+        <li><a href="mailto:andrewmichael1851@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/andrewmichael1851">LinkedIn</a></li>
+      </ul>
     </div>
   </footer>
 </body>
