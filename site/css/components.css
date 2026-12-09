@@ -9,6 +9,7 @@
 html { font-size: 100%; }
 
 body {
+  overflow-x: clip;
   margin: 0;
   background: var(--bg);
   color: var(--text);
@@ -150,10 +151,10 @@ body.is-over-orrery { cursor: pointer; }
 /* Highlights: headline results, as small cards. */
 .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--s3); margin: var(--s3) 0 0; width: 100%; }
 .highlights > div { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s3) var(--s4); border-radius: var(--r-card); background: var(--surface); border: var(--line) solid var(--border); }
-.highlights dt { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--text); }
+.highlights dt { position: relative; font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--text); }
 .highlights dd { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
 /* Home stats: one row that scrolls sideways and snaps card by card. The next card peeks in so it's clear there's more. */
-.highlights-scroller { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s3); margin-top: var(--s3); scrollbar-color: var(--border) transparent; border-radius: var(--r-card); }
+.highlights-scroller { position: relative; width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s3); margin-top: var(--s3); scrollbar-color: var(--border) transparent; border-radius: var(--r-card); }
 .highlights--scroll { display: grid; grid-auto-flow: column; grid-auto-columns: var(--stat-card-width); grid-template-columns: none; margin: 0; }
 .highlights--scroll > div { scroll-snap-align: start; }
 .highlights .highlights__source { margin-top: var(--s2); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--accent); }
