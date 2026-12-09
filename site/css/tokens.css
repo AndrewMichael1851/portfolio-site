@@ -28,6 +28,10 @@
   --orbit-sun: #e3b341;
   --orbit-planet: #4d6378;
   --star: #f1ece0;
+  --planet-gas: #e3b98a;   /* badge planets */
+  --planet-ice: #9cc6dc;
+  --planet-rust: #d4774f;
+  --planet-ring: #e8d3b0;
 
   /* Type: Space Grotesk for headings and numbers, Inter for reading, Plex Mono for labels. */
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -113,6 +117,14 @@
   --comet: var(--accent);
   --tip-bg: var(--raised);
   --badge-size: 5rem;
+  --badge-band: 1.5;
+  --id-planet: 3rem;
+  --id-planet-sm: 1.75rem;
+  --id-warp-height: 14rem;
+  --id-404-width: 36rem;
+  --id-fav-lg: 6rem;
+  --id-fav-md: 3rem;
+  --id-fav-sm: 1.5rem;
   --header-bg: color-mix(in srgb, var(--bg) 85%, transparent);
   --panel-blur-header: blur(8px);
   --motion-header: 250ms;

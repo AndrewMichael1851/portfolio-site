@@ -79,10 +79,66 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 .card__badge { width: var(--badge-size); height: auto; overflow: visible; }
 .card__badge--wide { width: 100%; overflow: hidden; }
 .badge__glow { fill: var(--accent); opacity: 0.22; }
+.badge__glow--cool { fill: var(--planet-ice); opacity: 0.18; }
+.badge__glow--hot { fill: var(--planet-rust); opacity: 0.35; }
+.planet--rocky { fill: var(--accent); }
+.planet--gas { fill: var(--planet-gas); }
+.planet--ice { fill: var(--planet-ice); }
+.planet--rust { fill: var(--planet-rust); }
+.planet--grey { fill: var(--text-muted); }
+.planet__band { fill: var(--bg); opacity: 0.28; }
+.planet__ring { fill: none; stroke: var(--planet-ring); stroke-width: var(--badge-band); vector-effect: non-scaling-stroke; }
+.planet__crater { fill: var(--orbit-planet); }
+.planet__hot { fill: var(--orbit-sun); }
 .badge__ring { fill: none; stroke: var(--orbit-line); stroke-width: var(--line); vector-effect: non-scaling-stroke; }
 .badge__sun { fill: var(--orbit-sun); }
 .badge__planet { fill: var(--accent); }
 .badge__moon { fill: var(--text-muted); }
+
+/* Identity ideas preview (not shipped). */
+.id-demo { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s4); background: var(--surface); border: var(--line) solid var(--border); border-radius: var(--r-card); }
+.id-svg { display: block; width: 100%; height: auto; }
+.id-planet { width: var(--id-planet); height: auto; overflow: visible; }
+.id-planet--sm { width: var(--id-planet-sm); }
+.id-markers { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--s3); }
+.id-timeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--s3); }
+.id-timeline li { display: flex; flex-direction: column; font-size: var(--fs-sm); }
+.id-timeline .is-current strong { color: var(--accent); }
+.id-current { fill: var(--accent); opacity: 0.18; }
+.id-stat { display: flex; align-items: center; gap: var(--s2); }
+.id-stat-orbit { width: var(--id-planet); height: auto; overflow: visible; }
+.id-404__sky { max-width: var(--id-404-width); }
+.id-404 { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; }
+.id-404__title { font-size: var(--fs-xl); }
+.id-dashed { fill: none; stroke: var(--orbit-line); stroke-width: var(--line); stroke-dasharray: 6 8; vector-effect: non-scaling-stroke; }
+.id-drift { animation: id-drift 9s ease-in-out infinite alternate; }
+@keyframes id-drift { from { translate: 0 0; rotate: 0deg; } to { translate: 140px 60px; rotate: 12deg; } }
+.id-footer { display: flex; flex-direction: column; gap: var(--s2); }
+.id-footer__text { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-muted); }
+.id-sun { fill: var(--orbit-sun); }
+.id-sun-glow { fill: var(--orbit-sun); opacity: 0.18; }
+.id-share { margin: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.id-share .id-svg { border-radius: var(--r-chip); border: var(--line) solid var(--border); }
+.id-share__bg { fill: var(--bg); }
+.id-share__eyebrow { fill: var(--text-muted); font-family: var(--font-mono); letter-spacing: 4px; }
+.id-share__title { fill: var(--text); font-family: var(--font-display); }
+.id-warp { position: relative; height: var(--id-warp-height); overflow: hidden; border-radius: var(--r-chip); background: var(--bg); display: grid; place-items: center; }
+.id-warp__stars { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--star); }
+.id-warp__page { position: relative; font-family: var(--font-display); font-size: var(--fs-2xl); color: var(--text); transition: opacity 250ms; }
+.id-warp.is-warping .id-warp__stars { animation: id-warp 800ms ease-in; }
+.id-warp.is-warping .id-warp__page { opacity: 0; }
+@keyframes id-warp { 0% { scale: 1; opacity: 1; } 70% { scale: 3.5; opacity: 1; } 100% { scale: 4; opacity: 0; } }
+.id-favs { display: flex; align-items: flex-end; gap: var(--s5); }
+.id-fav { height: auto; overflow: visible; }
+.id-fav--lg { width: var(--id-fav-lg); }
+.id-fav--md { width: var(--id-fav-md); }
+.id-fav--sm { width: var(--id-fav-sm); }
+.id-fav__tile { fill: var(--raised); }
+.id-fav__orbit { fill: none; stroke: var(--orbit-line); stroke-width: var(--line); vector-effect: non-scaling-stroke; }
+@media (prefers-reduced-motion: reduce) {
+  .id-drift { animation: none; }
+  .id-warp.is-warping .id-warp__stars { animation: none; }
+}
 
 /* Motion test: clickable planets and sun, parallax, shooting stars, the comet marker, reveals, and counting stats. */
 .orrery__stars { translate: calc(var(--px, 0) * var(--parallax-stars)) calc(var(--py, 0) * var(--parallax-stars)); transition: translate var(--parallax-ease) ease-out; }
