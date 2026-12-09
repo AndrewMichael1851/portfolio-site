@@ -35,7 +35,9 @@ a:hover { text-decoration-thickness: var(--nav-underline); }
 img { max-width: 100%; height: auto; display: block; }
 
 /* Orrery: a minimal planetary model turning slowly behind every page, under a faint starfield. Decorative only. */
-.orrery { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: var(--orbit-opacity); transform: translateX(var(--orbit-shift)); }
+.orrery { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: var(--orbit-opacity); }
+/* Wide screens: the drawing slides right inside the sky, so stars and orbit lines still reach the left edge. */
+.orrery__shift { transform: translateX(var(--orbit-shift)); }
 .orrery * { vector-effect: non-scaling-stroke; }
 .orrery__stars circle { fill: var(--star); }
 .orrery__grid, .orrery__ring, .orrery__ring-band { fill: none; stroke: var(--orbit-line); stroke-width: var(--orbit-line-width); }
@@ -202,6 +204,11 @@ body.is-over-orrery { cursor: pointer; }
 /* The peeking card fades out at the edge, so it reads as "more this way" rather than a cut-off box. */
 .highlights-scroller { -webkit-mask-image: linear-gradient(to right, var(--bg) 80%, transparent); mask-image: linear-gradient(to right, var(--bg) 80%, transparent); }
 .highlights-scroller.is-end { -webkit-mask-image: none; mask-image: none; }
+/* Wide screens have room for every stat, so the row wraps into a grid instead of scrolling. */
+@media (min-width: 64rem) {
+  .highlights-scroller { overflow: visible; -webkit-mask-image: none; mask-image: none; padding-bottom: 0; }
+  .highlights--scroll { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--stat-card-min)), 1fr)); }
+}
 .highlights .highlights__source { margin-top: var(--s2); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--accent); }
 
 /* Line art: inline SVG drawings. Strokes only, coloured from tokens. */
@@ -239,10 +246,11 @@ body.is-over-orrery { cursor: pointer; }
 .timeline { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s5); }
 .timeline__item { display: flex; flex-direction: column; gap: var(--s2); background: var(--surface); border: var(--line) solid var(--border); border-radius: var(--r-card); padding: var(--s4); box-shadow: var(--shadow); }
 .timeline__item .card__badge-row { margin-bottom: var(--s2); max-width: var(--timeline-badge); }
-.timeline__item .tag-list { margin-top: var(--s3); padding-left: 0; flex-direction: row; }
+.timeline__item .tag-list { margin-top: var(--s2); padding-left: 0; flex-direction: row; }
 .timeline__item h2 { font-size: var(--fs-xl); }
 .timeline__meta { font-size: var(--fs-sm); color: var(--text-muted); }
-.timeline__item > p { max-width: var(--measure); }
+.timeline__body > p { max-width: var(--measure); }
+.timeline__head, .timeline__body { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
 .timeline__item h3 { margin-top: var(--s3); }
 .timeline__item ul { padding-left: var(--s4); display: flex; flex-direction: column; gap: var(--s2); max-width: var(--measure); }
 
@@ -305,3 +313,22 @@ body.is-over-orrery { cursor: pointer; }
   .section { padding-top: var(--s4); }
   a { color: var(--text); text-decoration: none; }
 }
+
+/* Portrait beside text: stacked on phones, side by side on wide screens. */
+.split, .split__text { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.split__text > p { max-width: var(--measure); }
+
+/* Wide screens: use the width. The hero runs full width, About sits beside its portrait, roles and resume entries go two-up. */
+@media (min-width: 64rem) {
+  .hero .stop__panel { max-width: none; }
+  .split { display: grid; grid-template-columns: var(--portrait-size) minmax(0, 1fr); column-gap: var(--s6); align-items: start; }
+  .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6); max-width: none; }
+  .roles li, .roles li + li { padding-top: var(--s4); border-top: var(--line) solid var(--border); }
+  .roles li::before, .roles li + li::before { top: calc(var(--s4) + var(--role-dot-top)); }
+  .timeline__item { display: grid; grid-template-columns: var(--timeline-head) minmax(0, 1fr); column-gap: var(--s6); align-items: start; }
+  .stop[data-stop="projects"] .stop__panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; column-gap: var(--s6); align-items: center; }
+  .stop[data-stop="projects"] .stop__panel > * { grid-column: 1 / -1; }
+  .stop[data-stop="projects"] .card-grid--featured { grid-column: 1; max-width: none; }
+  .stop[data-stop="projects"] .projects-cta { grid-column: 2; margin-top: 0; }
+}
+

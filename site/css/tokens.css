@@ -63,10 +63,12 @@
 
   /* Layout, lines, corners, shadow. */
   --measure: 42rem;
+  --stat-card-min: 12rem; /* wide screens: stats wrap into a grid */
   --stat-card-width: min(75vw, 16rem); /* about three cards show in the hero, with the next one peeking in */
   --hero-width: 52rem; /* room for three stat cards beside the orrery */
   --page: 72rem;
-  --reading-column: 48rem; /* inner pages on wide screens */
+  --reading-column: 48rem;
+  --timeline-head: 20rem; /* resume entries on wide screens: title column */ /* inner pages on wide screens */
   --line: 1px;
   --line-art-width: 1.25;
   --focus-width: 3px;
@@ -88,7 +90,7 @@
   --orbit-glow-width: 6;
   --orbit-glow-opacity: 0.18;
   --orbit-year: 60s;
-  --orbit-shift: 0%;      /* the system sits right of centre on wide screens */
+  --orbit-shift: 0px;     /* the system sits right of centre on wide screens */
   --p: 1;
   --orbit-zoom-from: 2.4;
   --orbit-zoom-to: 1;
@@ -133,9 +135,13 @@
 
 /* Wide screens: the system moves right of the text, so reading panels can go clear. */
 @media (min-width: 64rem) {
-  :root { --orbit-shift: 22%; --panel-bg: transparent; --panel-blur: none; }
+  :root { --orbit-shift: 176px; /* SVG units: 22% of the 800-unit-wide sky */ --panel-bg: transparent; --panel-blur: none; }
 }
 
+/* Very wide screens: a wider page. */
+@media (min-width: 90rem) {
+  :root { --page: 88rem; }
+}
 
 /* Print: a plain paper copy of any page. Light colours always, and a type scale sized for paper. */
 @media print {
