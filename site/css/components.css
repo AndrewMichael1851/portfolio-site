@@ -9,6 +9,7 @@
 html { font-size: 100%; }
 
 body {
+  overflow-x: clip;
   margin: 0;
   background: var(--bg);
   color: var(--text);
@@ -150,9 +151,9 @@ body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent
 .footer-horizon__line { stroke: var(--orbit-line); stroke-width: var(--line); vector-effect: non-scaling-stroke; }
 .footer-horizon__sun { fill: var(--orbit-sun); }
 .footer-horizon__glow { fill: var(--orbit-sun); opacity: 0.16; }
-.warp { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: var(--bg); opacity: 0; }
+.warp { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: var(--bg); opacity: 0; overflow: hidden; visibility: hidden; }
 .warp__stars { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--star); }
-.warp.is-on { opacity: 1; transition: opacity var(--warp-time) ease-in; }
+.warp.is-on { visibility: visible; opacity: 1; transition: opacity var(--warp-time) ease-in; }
 .warp.is-on .warp__stars { animation: warp-zoom var(--warp-time) ease-in forwards; }
 @keyframes warp-zoom { from { scale: 1; } to { scale: 5; } }
 .logo { overflow: visible; }
@@ -181,6 +182,7 @@ body.is-over-orrery { cursor: pointer; }
 .motion .card.reveal:nth-child(3) { transition-delay: 180ms; }
 .motion .card.reveal:nth-child(4) { transition-delay: 270ms; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.highlights dt { position: relative; }
 
 @media (prefers-reduced-motion: reduce) {
   .orrery__orbit { animation: none; }
@@ -239,7 +241,7 @@ body.is-over-orrery { cursor: pointer; }
 .highlights dt { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--text); }
 .highlights dd { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
 /* Home stats: one row that scrolls sideways and snaps card by card. The next card peeks in so it's clear there's more. */
-.highlights-scroller { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s3); margin-top: var(--s3); scrollbar-color: var(--border) transparent; border-radius: var(--r-card); }
+.highlights-scroller { position: relative; width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s3); margin-top: var(--s3); scrollbar-color: var(--border) transparent; border-radius: var(--r-card); }
 .highlights--scroll { display: grid; grid-auto-flow: column; grid-auto-columns: var(--stat-card-width); grid-template-columns: none; margin: 0; }
 .highlights--scroll > div { scroll-snap-align: start; }
 .highlights .highlights__source { margin-top: var(--s2); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--accent); }
@@ -307,8 +309,12 @@ body.is-over-orrery { cursor: pointer; }
 .portrait { width: var(--portrait-size); height: var(--portrait-size); border-radius: 50%; object-fit: cover; border: var(--line) solid var(--line-art-accent); }
 
 /* Roles: a compact experience list */
-.roles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s3); max-width: var(--measure); }
-.roles li { display: flex; flex-direction: column; border-left: var(--line) solid var(--border); padding-left: var(--s3); }
+.roles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s4); max-width: var(--measure); }
+.roles li { position: relative; display: flex; flex-direction: column; padding-left: var(--s5); }
+.roles li::before { content: ""; position: absolute; left: var(--s2); top: var(--role-dot-top); width: var(--role-dot); height: var(--role-dot); border-radius: 50%; background: var(--orbit-planet); outline: var(--line) solid var(--orbit-line); outline-offset: var(--s1); }
+.roles li:first-child::before { background: var(--accent); outline-color: var(--accent); }
+.roles li + li { padding-top: var(--s4); border-top: var(--line) solid var(--border); }
+.roles li + li::before { top: calc(var(--s4) + var(--role-dot-top)); }
 .roles strong { font-weight: var(--fw-bold); }
 .roles .muted { font-size: var(--fs-sm); }
 

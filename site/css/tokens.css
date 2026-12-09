@@ -120,6 +120,8 @@
   --badge-band: 1.5;
   --id-planet: 3rem;
   --marker-planet: 2rem;
+  --role-dot: 0.625rem;
+  --role-dot-top: 0.55rem;
   --footer-horizon-height: 3rem;
   --warp-time: 380ms;
   --id-planet-sm: 1.75rem;
