@@ -9,6 +9,7 @@
 html { font-size: 100%; }
 
 body {
+  overflow-x: clip;
   margin: 0;
   background: var(--bg);
   color: var(--text);
@@ -74,6 +75,47 @@ body[data-stop="projects"] .orrery__planet--projects,
 body[data-stop="contact"] .orrery__planet--contact { fill: var(--line-art-accent); }
 
 
+/* Project card badges: a small orbit for each project. */
+.card__badge-row { display: flex; align-items: center; gap: var(--s3); }
+.card__badge { width: var(--badge-size); height: auto; overflow: visible; }
+.card__badge--wide { width: 100%; overflow: hidden; }
+.badge__glow { fill: var(--accent); opacity: 0.22; }
+.badge__glow--cool { fill: var(--planet-ice); opacity: 0.18; }
+.badge__glow--hot { fill: var(--planet-rust); opacity: 0.35; }
+.planet--rocky { fill: var(--accent); }
+.planet--gas { fill: var(--planet-gas); }
+.planet--ice { fill: var(--planet-ice); }
+.planet--rust { fill: var(--planet-rust); }
+.planet--grey { fill: var(--text-muted); }
+.planet__band { fill: var(--bg); opacity: 0.28; }
+.planet__ring { fill: none; stroke: var(--planet-ring); stroke-width: var(--badge-band); vector-effect: non-scaling-stroke; }
+.planet__crater { fill: var(--orbit-planet); }
+.planet__hot { fill: var(--orbit-sun); }
+.badge__ring { fill: none; stroke: var(--orbit-line); stroke-width: var(--line); vector-effect: non-scaling-stroke; }
+.badge__sun { fill: var(--orbit-sun); }
+.badge__planet { fill: var(--accent); }
+.badge__moon { fill: var(--text-muted); }
+
+/* Planet identity: section-marker planets, the 404 drift, the footer sunset, page warp, and the logo orbit. */
+.marker-planet { width: var(--marker-planet); height: auto; overflow: visible; }
+.lost__sky { display: block; width: 100%; max-width: var(--id-404-width); height: auto; }
+.lost__orbit { fill: none; stroke: var(--orbit-line); stroke-width: var(--line); stroke-dasharray: 6 8; vector-effect: non-scaling-stroke; }
+.lost__drift { animation: lost-drift 9s ease-in-out infinite alternate; }
+@keyframes lost-drift { from { translate: 0 0; rotate: 0deg; } to { translate: 140px 60px; rotate: 12deg; } }
+.footer-horizon { display: block; width: 100%; height: var(--footer-horizon-height); }
+.footer-horizon__line { stroke: var(--orbit-line); stroke-width: var(--line); vector-effect: non-scaling-stroke; }
+.footer-horizon__sun { fill: var(--orbit-sun); }
+.footer-horizon__glow { fill: var(--orbit-sun); opacity: 0.16; }
+.warp { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: var(--bg); opacity: 0; overflow: hidden; visibility: hidden; }
+.warp__stars { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--star); }
+.warp.is-on { visibility: visible; opacity: 1; transition: opacity var(--warp-time) ease-in; }
+.warp.is-on .warp__stars { animation: warp-zoom var(--warp-time) ease-in forwards; }
+@keyframes warp-zoom { from { scale: 1; } to { scale: 5; } }
+.logo { overflow: visible; }
+@media (prefers-reduced-motion: reduce) {
+  .lost__drift, .warp.is-on .warp__stars { animation: none; }
+}
+
 /* Motion test: clickable planets and sun, parallax, shooting stars, the comet marker, reveals, and counting stats. */
 .orrery__stars { translate: calc(var(--px, 0) * var(--parallax-stars)) calc(var(--py, 0) * var(--parallax-stars)); transition: translate var(--parallax-ease) ease-out; }
 .orrery__zoom { translate: calc(var(--px, 0) * var(--parallax-system)) calc(var(--py, 0) * var(--parallax-system)); transition: translate var(--parallax-ease) ease-out; }
@@ -95,6 +137,7 @@ body.is-over-orrery { cursor: pointer; }
 .motion .card.reveal:nth-child(3) { transition-delay: 180ms; }
 .motion .card.reveal:nth-child(4) { transition-delay: 270ms; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.highlights dt { position: relative; }
 
 @media (prefers-reduced-motion: reduce) {
   .orrery__orbit { animation: none; }
@@ -153,7 +196,7 @@ body.is-over-orrery { cursor: pointer; }
 .highlights dt { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--text); }
 .highlights dd { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
 /* Home stats: one row that scrolls sideways and snaps card by card. The next card peeks in so it's clear there's more. */
-.highlights-scroller { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s3); margin-top: var(--s3); scrollbar-color: var(--border) transparent; border-radius: var(--r-card); }
+.highlights-scroller { position: relative; width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s3); margin-top: var(--s3); scrollbar-color: var(--border) transparent; border-radius: var(--r-card); }
 .highlights--scroll { display: grid; grid-auto-flow: column; grid-auto-columns: var(--stat-card-width); grid-template-columns: none; margin: 0; }
 .highlights--scroll > div { scroll-snap-align: start; }
 .highlights .highlights__source { margin-top: var(--s2); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--accent); }
@@ -189,7 +232,9 @@ body.is-over-orrery { cursor: pointer; }
 
 /* Timeline (experience) */
 .timeline { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s5); }
-.timeline__item { display: flex; flex-direction: column; gap: var(--s2); border-left: var(--line) solid var(--border); padding-left: var(--s4); }
+.timeline__item { display: flex; flex-direction: column; gap: var(--s2); background: var(--surface); border: var(--line) solid var(--border); border-radius: var(--r-card); padding: var(--s4); box-shadow: var(--shadow); }
+.timeline__item .card__badge-row { margin-bottom: var(--s2); max-width: var(--timeline-badge); }
+.timeline__item .tag-list { margin-top: var(--s3); padding-left: 0; flex-direction: row; }
 .timeline__item h2 { font-size: var(--fs-xl); }
 .timeline__meta { font-size: var(--fs-sm); color: var(--text-muted); }
 .timeline__item > p { max-width: var(--measure); }
@@ -221,8 +266,12 @@ body.is-over-orrery { cursor: pointer; }
 .portrait { width: var(--portrait-size); height: var(--portrait-size); border-radius: 50%; object-fit: cover; border: var(--line) solid var(--line-art-accent); }
 
 /* Roles: a compact experience list */
-.roles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s3); max-width: var(--measure); }
-.roles li { display: flex; flex-direction: column; border-left: var(--line) solid var(--border); padding-left: var(--s3); }
+.roles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s4); max-width: var(--measure); }
+.roles li { position: relative; display: flex; flex-direction: column; padding-left: var(--s5); }
+.roles li::before { content: ""; position: absolute; left: var(--s2); top: var(--role-dot-top); width: var(--role-dot); height: var(--role-dot); border-radius: 50%; background: var(--orbit-planet); outline: var(--line) solid var(--orbit-line); outline-offset: var(--s1); }
+.roles li:first-child::before { background: var(--accent); outline-color: var(--accent); }
+.roles li + li { padding-top: var(--s4); border-top: var(--line) solid var(--border); }
+.roles li + li::before { top: calc(var(--s4) + var(--role-dot-top)); }
 .roles strong { font-weight: var(--fw-bold); }
 .roles .muted { font-size: var(--fs-sm); }
 
@@ -237,7 +286,7 @@ body.is-over-orrery { cursor: pointer; }
 
 /* Print: a plain paper copy. No orrery or navigation. */
 @media print {
-  .orrery, .sky, .planet-tip, .skip-link, .site-header .nav, .site-footer, .button-row { display: none; }
+  .orrery, .sky, .planet-tip, .warp, .footer-horizon, .skip-link, .site-header .nav, .site-footer, .button-row { display: none; }
   body { background: var(--bg); }
   .page { padding: 0; }
   .page > .stack { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; margin: 0; }

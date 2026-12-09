@@ -158,23 +158,24 @@
 
   // 3. Stats count up as they come into view.
   const stats = document.querySelectorAll('.highlights dt')
+  // Count every stat in a row together once the row is on screen, so cards that start
+  // off to the side of the scrolling row still finish at their real values.
   const countIn = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue
       countIn.unobserve(e.target)
-      const shown = e.target.querySelector('[data-count]')
-      if (!shown) continue
-      const end = Number(shown.dataset.count)
       const start = performance.now()
+      const nums = [...e.target.querySelectorAll('[data-count]')]
       const tick = (now) => {
         const t = Math.min(1, (now - start) / 1400)
-        shown.textContent = Math.round(end * (1 - (1 - t) ** 3))
+        for (const shown of nums) shown.textContent = Math.round(Number(shown.dataset.count) * (1 - (1 - t) ** 3))
         if (t < 1) requestAnimationFrame(tick)
       }
       requestAnimationFrame(tick)
     }
-  }, { threshold: 0.6 })
+  }, { threshold: 0.3 })
   if (!reduce) {
+    document.querySelectorAll('.highlights').forEach((row) => countIn.observe(row))
     stats.forEach((dt) => {
       const text = dt.textContent.trim()
       const m = text.match(/^(\D*)(\d+)(.*)$/)
@@ -191,7 +192,6 @@
       said.className = 'visually-hidden'
       said.textContent = text
       dt.append(live, said)
-      countIn.observe(dt)
     })
   }
 
