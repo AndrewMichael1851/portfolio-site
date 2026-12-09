@@ -226,3 +226,11 @@
   }
   setTimeout(shoot, 2500)
 })()
+
+// The stats row fades at its right edge while there are more cards to scroll to.
+document.querySelectorAll('.highlights-scroller').forEach((el) => {
+  const check = () => el.classList.toggle('is-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 4)
+  el.addEventListener('scroll', check, { passive: true })
+  addEventListener('resize', check, { passive: true })
+  check()
+})

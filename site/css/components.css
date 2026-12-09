@@ -199,6 +199,9 @@ body.is-over-orrery { cursor: pointer; }
 .highlights-scroller { position: relative; width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s3); margin-top: var(--s3); scrollbar-color: var(--border) transparent; border-radius: var(--r-card); }
 .highlights--scroll { display: grid; grid-auto-flow: column; grid-auto-columns: var(--stat-card-width); grid-template-columns: none; margin: 0; }
 .highlights--scroll > div { scroll-snap-align: start; }
+/* The peeking card fades out at the edge, so it reads as "more this way" rather than a cut-off box. */
+.highlights-scroller { -webkit-mask-image: linear-gradient(to right, var(--bg) 80%, transparent); mask-image: linear-gradient(to right, var(--bg) 80%, transparent); }
+.highlights-scroller.is-end { -webkit-mask-image: none; mask-image: none; }
 .highlights .highlights__source { margin-top: var(--s2); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--accent); }
 
 /* Line art: inline SVG drawings. Strokes only, coloured from tokens. */
@@ -258,6 +261,8 @@ body.is-over-orrery { cursor: pointer; }
 .stop__panel > p, .stop__panel > ul { max-width: var(--measure); }
 /* Inner pages read on one panel, the same as the home stops. */
 .page > .stack { padding: var(--s4); margin: 0 calc(-1 * var(--s4)); background: var(--panel-bg); -webkit-backdrop-filter: var(--panel-blur); backdrop-filter: var(--panel-blur); border-radius: var(--r-card); }
+/* Wide screens: inner pages read in one column on the left, with the orrery to the right, so headings, facts, dividers, and cards all line up. */
+@media (min-width: 64rem) { .page > .stack:not(.stack--wide) { max-width: var(--reading-column); } }
 @media (max-width: 40rem) { .stop__panel, .page > .stack { background: var(--panel-bg-phone); -webkit-backdrop-filter: var(--panel-blur-phone); backdrop-filter: var(--panel-blur-phone); } .hero .stop__panel { background: var(--panel-bg-soft); -webkit-backdrop-filter: var(--panel-blur-phone); backdrop-filter: var(--panel-blur-phone); } }
 /* Stop marker: "01 —— About", numbered like a mission log. */
 .stop__marker { display: inline-flex; align-items: center; gap: var(--s3); }
