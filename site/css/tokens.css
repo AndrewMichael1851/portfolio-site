@@ -73,6 +73,11 @@
   --line-art-width: 1.25;
   --focus-width: 3px;
   --logo-size: 2rem;
+  --screen-width: 13rem;
+  --coin: 1.25rem;
+  --bar-height: 0.75rem;
+  --flow-step-min: 10rem;
+  --tile-min: 8.5rem;
   --portrait-size: 12.5rem;
   --logo-round: 8;
   --r-control: 999px;  /* pill buttons */

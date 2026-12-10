@@ -18,13 +18,13 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A marketing toolkit in the browser: a case study by Andrew Michael, with a banded planet over a horizon.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.svg?v=202612092100" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=202612092245" type="image/svg+xml">
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/tokens.css?v=202612092100">
-  <link rel="stylesheet" href="/css/components.css?v=202612092100">
-  <script src="/js/header.js?v=202612092100" defer></script>
-  <script src="/js/site-motion.js?v=202612092100" defer></script>
+  <link rel="stylesheet" href="/css/tokens.css?v=202612092245">
+  <link rel="stylesheet" href="/css/components.css?v=202612092245">
+  <script src="/js/header.js?v=202612092245" defer></script>
+  <script src="/js/site-motion.js?v=202612092245" defer></script>
 </head>
 <body>
   <svg class="orrery" viewBox="-400 -330 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -68,11 +68,28 @@
       <p class="eyebrow"><a href="/projects/">Projects</a> · Case study</p>
       <h1>A marketing toolkit in the browser</h1>
       <p class="lead">Seven small tools that take the repetitive checks out of everyday marketing work, built in twelve days and backed by 169 automated tests.</p>
+      <div class="result">
+        <p class="result__label">Result</p>
+        <p class="result__text"><strong class="result__num">7</strong> tools shipped in twelve days, backed by 169 automated tests.</p>
+      </div>
       <dl class="facts">
         <div><dt>Role</dt><dd>Design and build</dd></div>
         <div><dt>Where</dt><dd>Timmons Group, October 2026</dd></div>
         <div><dt>Built with</dt><dd>HTML, CSS, and JavaScript, with automated tests</dd></div>
       </dl>
+      <figure class="visual">
+        <ul class="tiles" aria-label="The seven tools">
+          <li class="tiles__item"><span class="flow__num" aria-hidden="true">01</span><strong>UTM builder</strong><span>Consistent campaign links.</span></li>
+          <li class="tiles__item"><span class="flow__num" aria-hidden="true">02</span><strong>Email list checker</strong><span>Flags problem addresses.</span></li>
+          <li class="tiles__item"><span class="flow__num" aria-hidden="true">03</span><strong>Email link auditor</strong><span>Tests every link before a send.</span></li>
+          <li class="tiles__item"><span class="flow__num" aria-hidden="true">04</span><strong>Content refresh ranker</strong><span>Which pages to update first.</span></li>
+          <li class="tiles__item"><span class="flow__num" aria-hidden="true">05</span><strong>Search Console trends</strong><span>Rising and slipping pages.</span></li>
+          <li class="tiles__item"><span class="flow__num" aria-hidden="true">06</span><strong>Page SEO inspector</strong><span>On-page basics, checked.</span></li>
+          <li class="tiles__item"><span class="flow__num" aria-hidden="true">07</span><strong>Headline angle bank</strong><span>A place to start a draft.</span></li>
+          <li class="tiles__item tiles__item--note"><strong>169 tests</strong><span>run on every change.</span></li>
+        </ul>
+        <figcaption>Seven browser tools, built in twelve days, all covered by the same test suite.</figcaption>
+      </figure>
       <section class="section" aria-labelledby="problem">
         <h2 id="problem">The problem</h2>
         <p>A lot of marketing work is careful checking: building tracking links, cleaning email lists, testing every link before a send, and deciding which old pages to update first. It was done by hand, in spreadsheets, and it was easy to miss something.</p>
@@ -105,12 +122,27 @@
         </dl>
         <p class="muted">The toolkit belongs to Timmons Group, so this page describes it without showing its settings or data.</p>
       </section>
+      <aside class="case-end" aria-label="What's next">
+        <div class="case-end__item">
+          <p class="case-end__label">Next case study</p>
+          <a class="case-end__link" href="/projects/website-redesign/">Running content for a firm's new website<span class="case-end__arrow" aria-hidden="true"> →</span></a>
+        </div>
+        <div class="case-end__item">
+          <p class="case-end__label">Work together</p>
+          <p>Want to talk about work like this? I'd like to hear from you.</p>
+          <div class="button-row"><a class="button" href="/contact/">Get in touch</a></div>
+        </div>
+      </aside>
     </article>
   </main>
   <footer class="site-footer">
     <svg class="footer-horizon" viewBox="0 0 1000 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><clipPath id="footer-sky"><rect width="1000" height="50"/></clipPath></defs><g clip-path="url(#footer-sky)"><circle class="footer-horizon__glow" cx="780" cy="50" r="18"/><circle class="footer-horizon__sun" cx="780" cy="50" r="9"/></g><line class="footer-horizon__line" x1="0" y1="50" x2="1000" y2="50"/></svg>
     <div class="site-footer__inner">
       <p>© 2026 Andrew Michael · Richmond, Virginia</p>
+      <ul class="site-footer__links">
+        <li><a href="mailto:andrewmichael1851@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/andrewmichael1851">LinkedIn</a></li>
+      </ul>
     </div>
   </footer>
 </body>
